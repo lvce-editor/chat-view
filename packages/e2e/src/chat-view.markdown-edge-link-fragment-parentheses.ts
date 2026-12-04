@@ -1,12 +1,13 @@
 import type { Test } from '@lvce-editor/test-with-playwright'
 
-export const name = 'chat-view.markdown-edge.link-fragment-parentheses'
+export const name = 'chat-view.markdown-edge-link-fragment-parentheses'
 
+// Requires the full editor chat integration and its worker commands.
 export const skip = 1
 
-export const test: Test = async ({ Chat, Command, expect, FileSystem, Locator, Workspace }) => {
+export const test: Test = async ({ Chat, Command, expect, FileSystem, Locator }) => {
   const tmpDir = await FileSystem.getTmpDir()
-  await Workspace.setPath(tmpDir)
+  await Command.execute('Workspace.setUri', tmpDir)
   await Chat.show()
   await Chat.reset()
   await Chat.setStreamingEnabled(false)

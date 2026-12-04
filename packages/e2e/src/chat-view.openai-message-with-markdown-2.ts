@@ -1,13 +1,14 @@
 /* eslint-disable @cspell/spellchecker */
 import type { Test } from '@lvce-editor/test-with-playwright'
 
-export const name = 'chat-view.openai-streaming-function-tool-call-mock'
+export const name = 'chat-view.openai-message-with-markdown-2'
 
+// Requires the full editor chat integration and its worker commands.
 export const skip = 1
 
-export const test: Test = async ({ Chat, expect, FileSystem, Locator, Workspace }) => {
+export const test: Test = async ({ Chat, Command, expect, FileSystem, Locator }) => {
   const tmpDir = await FileSystem.getTmpDir()
-  await Workspace.setPath(tmpDir)
+  await Command.execute('Workspace.setUri', tmpDir)
   await Chat.show()
   await Chat.reset()
   await Chat.setStreamingEnabled(true)

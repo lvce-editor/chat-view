@@ -2,11 +2,12 @@ import type { Test } from '@lvce-editor/test-with-playwright'
 
 export const name = 'chat-view.chat-list-context-menu-rename'
 
+// Requires the full editor chat integration and its worker commands.
 export const skip = 1
 
-export const test: Test = async ({ Chat, ContextMenu, expect, FileSystem, Locator, Workspace }) => {
+export const test: Test = async ({ Chat, Command, ContextMenu, expect, FileSystem, Locator }) => {
   const tmpDir = await FileSystem.getTmpDir()
-  await Workspace.setPath(tmpDir)
+  await Command.execute('Workspace.setUri', tmpDir)
   await Chat.show()
   await Chat.useMockApi()
   await Chat.handleInput('hello from e2e')

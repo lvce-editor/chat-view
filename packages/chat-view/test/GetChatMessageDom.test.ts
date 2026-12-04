@@ -34,7 +34,6 @@ test('getChatMessageDom should render non-image user attachments below the messa
         type: 'text',
       },
     ],
-    '',
   )
 
   expect(result).toEqual([
@@ -96,14 +95,7 @@ test('getChatMessageDom should render standalone image attachments as their own 
       time: '10:00',
     },
     [],
-    '',
-    '',
-    'idle',
-    'https://platform.openai.com/api-keys',
-    '^sk-.+',
-    'idle',
-    false,
-    imageAttachment,
+    { standaloneImageAttachment: imageAttachment },
   )
 
   expect(result).toEqual([
@@ -156,7 +148,6 @@ test('getChatMessageDom should not render attachment markup for assistant messag
         type: 'text',
       },
     ],
-    '',
   )
 
   expect(result).not.toContainEqual(
@@ -185,8 +176,7 @@ test('getChatMessageDom should mark invalid openai api key input with InputInval
         type: 'text',
       },
     ],
-    '',
-    'invalid-key',
+    { openApiApiKeyInput: 'invalid-key' },
   )
 
   expect(result).toContainEqual(
@@ -220,8 +210,6 @@ test('getChatMessageDom should allow empty openai api key input without InputInv
         type: 'text',
       },
     ],
-    '',
-    '',
   )
 
   expect(result).toContainEqual(

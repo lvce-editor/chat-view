@@ -24,6 +24,8 @@ const toolCallNameNode: VirtualDomNode = {
   type: VirtualDomElements.Span,
 }
 
+const toolLabel = 'edit_file '
+
 export const getToolCallEditFileVirtualDom = (toolCall: ChatToolCall): readonly VirtualDomNode[] => {
   const target = getReadFileTarget(toolCall.arguments)
   if (!target) {
@@ -40,7 +42,7 @@ export const getToolCallEditFileVirtualDom = (toolCall: ChatToolCall): readonly 
     chatOrderedListItemNode,
     fileIconNode,
     toolCallNameNode,
-    text('edit_file '),
+    text(toolLabel),
     ...getToolCallFileNameDom(fileName, { clickableProps: fileNameClickableProps, title: target.clickableUri }),
   ]
 }

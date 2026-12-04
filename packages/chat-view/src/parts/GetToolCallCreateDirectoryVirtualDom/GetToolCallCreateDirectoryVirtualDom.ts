@@ -19,6 +19,8 @@ const toolCallNameNode: VirtualDomNode = {
   type: VirtualDomElements.Span,
 }
 
+const toolLabel = 'create_directory '
+
 export const getToolCallCreateDirectoryVirtualDom = (toolCall: ChatToolCall): readonly VirtualDomNode[] => {
   const target = getReadFileTarget(toolCall.arguments)
   if (!target) {
@@ -41,7 +43,7 @@ export const getToolCallCreateDirectoryVirtualDom = (toolCall: ChatToolCall): re
     },
     fileIconNode,
     toolCallNameNode,
-    text('create_directory '),
+    text(toolLabel),
     ...getToolCallFileNameDom(directoryName, { clickableProps: fileNameClickableProps }),
     ...statusDom,
   ]

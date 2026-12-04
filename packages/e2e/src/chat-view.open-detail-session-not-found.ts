@@ -2,7 +2,7 @@ import type { Test } from '@lvce-editor/test-with-playwright'
 
 export const name = 'chat-view.open-detail-session-not-found'
 
-export const test: Test = async ({ Chat, Command }) => {
+export const test: Test = async ({ Chat, Command, expect, Locator }) => {
   // arrange
   await Chat.show()
   await Chat.reset()
@@ -10,8 +10,6 @@ export const test: Test = async ({ Chat, Command }) => {
   // act
   await Command.execute('Chat.handleClick', 'session:session-does-not-exist')
 
-  // assert
-  // TODO
-  // const notFoundMessage = Locator('text=Session could not be found')
-  // await expect(notFoundMessage).toBeVisible()
+  const emptyList = Locator('.ChatListEmpty')
+  await expect(emptyList).toBeVisible()
 }

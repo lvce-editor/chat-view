@@ -1,5 +1,6 @@
 import { type VirtualDomNode, VirtualDomElements } from '@lvce-editor/virtual-dom-worker'
 import type { ComposerAttachment } from '../../ComposerAttachment/ComposerAttachment.ts'
+import * as ChatStrings from '../../ChatStrings/ChatStrings.ts'
 import * as ClassNames from '../../ClassNames/ClassNames.ts'
 import * as DomEventListenerFunctions from '../../DomEventListenerFunctions/DomEventListenerFunctions.ts'
 import * as InputName from '../../InputName/InputName.ts'
@@ -10,7 +11,7 @@ export const getComposerAttachmentPreviewDom = (attachment: ComposerAttachment):
   }
   return [
     {
-      alt: `Image preview for ${attachment.name}`,
+      alt: ChatStrings.imagePreviewFor(attachment.name),
       childCount: 0,
       className: ClassNames.ChatComposerAttachmentPreview,
       name: InputName.getComposerAttachmentInputName(attachment.attachmentId),

@@ -1,12 +1,12 @@
 import type { Test } from '@lvce-editor/test-with-playwright'
 
-export const name = 'chat-view.chat-view-send-one-message-then-hide-and-show-sidebar'
+export const name = 'chat-view.send-message-then-hide-and-show'
 
-export const test: Test = async ({ Chat, Command, expect, FileSystem, Locator, SideBar, Workspace }) => {
+export const test: Test = async ({ Chat, Command, expect, FileSystem, Locator, SideBar }) => {
   // arrange
   await SideBar.hide()
   const tmpDir = await FileSystem.getTmpDir()
-  await Workspace.setPath(tmpDir)
+  await Command.execute('Workspace.setUri', tmpDir)
   await Chat.show()
   await Chat.handleInput('hello from e2e')
   await Chat.handleSubmit()

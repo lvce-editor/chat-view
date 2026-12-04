@@ -17,6 +17,7 @@ const assert = (condition: boolean, message: string): void => {
   }
 }
 
+// Requires the full editor chat integration and its worker commands.
 export const skip = 1
 
 export const test: Test = async ({ Chat, Command }) => {

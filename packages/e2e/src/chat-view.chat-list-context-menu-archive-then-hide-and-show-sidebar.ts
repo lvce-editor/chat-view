@@ -2,11 +2,11 @@ import type { Test } from '@lvce-editor/test-with-playwright'
 
 export const name = 'chat-view.chat-list-context-menu-archive-then-hide-and-show-sidebar'
 
-export const test: Test = async ({ Chat, Command, ContextMenu, expect, FileSystem, Locator, SideBar, Workspace }) => {
+export const test: Test = async ({ Chat, Command, ContextMenu, expect, FileSystem, Locator, SideBar }) => {
   // arrange
   await SideBar.hide()
   const tmpDir = await FileSystem.getTmpDir()
-  await Workspace.setPath(tmpDir)
+  await Command.execute('Workspace.setUri', tmpDir)
   await Chat.show()
   await Chat.handleInput('hello from e2e')
   await Chat.handleSubmit()

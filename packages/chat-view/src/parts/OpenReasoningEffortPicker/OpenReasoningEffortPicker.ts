@@ -6,7 +6,7 @@ export const openReasoningEffortPicker = (state: ChatState): ChatState => {
     ...state,
     agentModePickerOpen: false,
     focus: reasoningEffortPickerOpen ? 'picker-list' : state.focus,
-    focused: reasoningEffortPickerOpen ? true : state.focused,
+    focused: reasoningEffortPickerOpen || state.focused,
     modelPickerOpen: false,
     modelPickerSearchValue: '',
     reasoningEffortPickerOpen,

@@ -8,6 +8,7 @@ const createImageFiles = (count: number): readonly File[] => {
   return Array.from({ length: count }, (_, index) => new File([svgContent], `photo-${index + 1}.svg`, { type: 'image/svg+xml' }))
 }
 
+// Requires the full editor chat integration and its worker commands.
 export const skip = 1
 
 export const test: Test = async ({ Chat, Command, DragAndDrop, expect, Locator }) => {

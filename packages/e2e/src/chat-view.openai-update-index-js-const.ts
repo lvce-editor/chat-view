@@ -3,6 +3,7 @@ import type { Test } from '@lvce-editor/test-with-playwright'
 
 export const name = 'chat-view.openai-update-index-js-const'
 
+// Requires the full editor chat integration and its worker commands.
 export const skip = 1
 
 const assertEqual = <T>(actual: T, expected: T, message: string): void => {
@@ -11,13 +12,13 @@ const assertEqual = <T>(actual: T, expected: T, message: string): void => {
   }
 }
 
-export const test: Test = async ({ Chat, expect, FileSystem, Locator, Workspace }) => {
+export const test: Test = async ({ Chat, Command, expect, FileSystem, Locator }) => {
   const tmpDir = await FileSystem.getTmpDir()
   const workspaceUri = `file://${tmpDir}`
   const initialContent = `//frontendcode\n\nlet mysecretApiKey = "123456";`
   const updatedContent = `//frontendcode\n\nconst mysecretApiKey = "123456";`
   await FileSystem.writeFile(`${tmpDir}/index.js`, initialContent)
-  await Workspace.setPath(tmpDir)
+  await Command.execute('Workspace.setUri', tmpDir)
   await Chat.show()
   await Chat.reset()
   await Chat.setStreamingEnabled(true)

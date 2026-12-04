@@ -30,7 +30,7 @@ const splitLeadingPunctuation = (
       remainingChildren: children,
     }
   }
-  const match = secondChild.text.match(leadingPunctuationRegex)
+  const match = leadingPunctuationRegex.exec(secondChild.text)
   if (!match) {
     return {
       prefixChildren: [],

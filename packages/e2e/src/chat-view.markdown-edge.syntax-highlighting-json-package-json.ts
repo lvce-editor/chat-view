@@ -35,11 +35,12 @@ Here is a basic example for a React project:
 
 Should I create this package.json file for you with this content? If you want any customization like project name or author, please let me know.`
 
+// Requires the editor chat fixture and the mocked response provider used by this scenario.
 export const skip = 1
 
-export const test: Test = async ({ Chat, Command, expect, FileSystem, Locator, Workspace }) => {
+export const test: Test = async ({ Chat, Command, expect, FileSystem, Locator }) => {
   const tmpDir = await FileSystem.getTmpDir()
-  await Workspace.setPath(tmpDir)
+  await Command.execute('Workspace.setUri', tmpDir)
   await Chat.show()
   await Chat.reset()
   await Chat.setStreamingEnabled(false)

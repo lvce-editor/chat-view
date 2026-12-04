@@ -33,11 +33,13 @@ const isCompleteJson = (value: string): boolean => {
       depth += 1
       continue
     }
-    if (char === '}' || char === ']') {
-      depth -= 1
-      if (depth < 0) {
-        return false
-      }
+    if (!(char === '}' || char === ']')) {
+      continue
+    }
+
+    depth -= 1
+    if (depth < 0) {
+      return false
     }
   }
   return depth === 0 && !inString && !escaped

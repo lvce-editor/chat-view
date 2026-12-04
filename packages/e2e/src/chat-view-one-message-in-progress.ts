@@ -1,6 +1,6 @@
 import type { Test } from '@lvce-editor/test-with-playwright'
 
-export const name = 'chat-view.one-message-in-progress'
+export const name = 'chat-view-one-message-in-progress'
 
 export const test: Test = async ({ Chat, Command, expect, Locator }) => {
   // arrange

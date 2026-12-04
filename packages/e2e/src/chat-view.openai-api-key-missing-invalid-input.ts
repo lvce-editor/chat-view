@@ -4,10 +4,10 @@ export const name = 'chat-view.openai-api-key-missing-invalid-input'
 
 export const skip = 1 // TODO flaky
 
-export const test: Test = async ({ Chat, Command, expect, FileSystem, Locator, Workspace }) => {
+export const test: Test = async ({ Chat, Command, expect, FileSystem, Locator }) => {
   // arrange
   const tmpDir = await FileSystem.getTmpDir()
-  await Workspace.setPath(tmpDir)
+  await Command.execute('Workspace.setUri', tmpDir)
   await Chat.show()
   await Chat.reset()
   await Command.execute('Chat.setUseOwnBackend', false)

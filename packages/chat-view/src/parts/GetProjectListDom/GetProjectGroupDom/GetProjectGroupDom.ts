@@ -1,6 +1,7 @@
 import { AriaRoles, type VirtualDomNode, mergeClassNames, text, VirtualDomElements } from '@lvce-editor/virtual-dom-worker'
 import type { ChatSession } from '../../ChatSession/ChatSession.ts'
 import type { Project } from '../../Project/Project.ts'
+import * as ChatStrings from '../../ChatStrings/ChatStrings.ts'
 import * as ClassNames from '../../ClassNames/ClassNames.ts'
 import * as DomEventListenerFunctions from '../../DomEventListenerFunctions/DomEventListenerFunctions.ts'
 import * as InputName from '../../InputName/InputName.ts'
@@ -71,7 +72,7 @@ export const getProjectGroupDom = (
       name: InputName.getCreateSessionInProjectInputName(project.id),
       onClick: DomEventListenerFunctions.HandleClick,
       tabIndex: TabIndex.Focusable,
-      title: 'New chat in this project',
+      title: ChatStrings.newChatInProject(),
       type: VirtualDomElements.Button,
     },
     text('+'),

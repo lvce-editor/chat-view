@@ -138,7 +138,7 @@ export const loadContent = async <TState extends LoadContentState>(state: TState
   const preferredViewMode = savedViewMode || state.viewMode
   const savedLastNormalViewMode = getSavedLastNormalViewMode(savedState)
   const lastNormalViewMode = savedLastNormalViewMode || (preferredViewMode === 'detail' ? 'detail' : state.lastNormalViewMode)
-  const viewMode = sessions.length === 0 || !selectedSessionId ? 'list' : preferredViewMode
+  const viewMode = !selectedSessionId || sessions.length === 0 ? 'list' : preferredViewMode
   const restoreComposerFocus = composerFocused && selectedSessionId !== '' && viewMode !== 'list'
   const nextState = {
     ...state,

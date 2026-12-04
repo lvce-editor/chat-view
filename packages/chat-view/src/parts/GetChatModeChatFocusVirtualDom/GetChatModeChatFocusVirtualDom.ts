@@ -179,7 +179,7 @@ export const getChatModeChatFocusVirtualDom = ({
   const selectedProjectName = projects.find((project) => project.id === selectedProjectId)?.name || ''
   const selectedMessages: readonly ChatMessage[] = messages || selectedSession?.messages || []
   const showCreatePullRequestButton = canCreatePullRequest(selectedSession, selectedMessages)
-  const isSelectedSessionInProgress = selectedSession ? getChatSessionStatus(selectedSession, selectedMessages) === 'in-progress' : false
+  const isSelectedSessionInProgress = Boolean(selectedSession && getChatSessionStatus(selectedSession, selectedMessages) === 'in-progress')
   const showImplementPlanButton =
     agentMode === 'plan' && !!getLatestExecutablePlanMessage(selectedSession, selectedMessages) && !isSelectedSessionInProgress
   const isDropOverlayVisible = composerDropEnabled && composerDropActive

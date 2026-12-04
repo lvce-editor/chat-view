@@ -18,6 +18,8 @@ const toolCallNameNode: VirtualDomNode = {
   type: VirtualDomElements.Span,
 }
 
+const toolLabel = 'get_workspace_uri '
+
 export const getToolCallGetWorkspaceUriVirtualDom = (toolCall: ChatToolCall): readonly VirtualDomNode[] => {
   if (!toolCall.result) {
     return []
@@ -37,7 +39,7 @@ export const getToolCallGetWorkspaceUriVirtualDom = (toolCall: ChatToolCall): re
     },
     fileIconNode,
     toolCallNameNode,
-    text('get_workspace_uri '),
+    text(toolLabel),
     ...getToolCallFileNameDom(fileName, { clickableProps: fileNameClickableProps }),
     ...statusDom,
   ]

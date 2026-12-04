@@ -115,7 +115,7 @@ export const handleRpcSubmit = async (state: Readonly<PrototypeState>, authAcces
 
   setState(uid, effectiveState)
   const coordinatorModelId = getCoordinatorModelId(state)
-  const tools = await getBasicChatTools(effectiveAgentMode, effectiveToolEnablement)
+  const tools = await getBasicChatTools({ agentMode: effectiveAgentMode, toolEnablement: effectiveToolEnablement })
   if (selectedModelId === 'test' && !useMockApiEnabled(state)) {
     await ChatCoordinatorWorker.invoke('ChatCoordinator.registerMockResponse', {
       text: `Mock AI response: I received "${userText}".`,

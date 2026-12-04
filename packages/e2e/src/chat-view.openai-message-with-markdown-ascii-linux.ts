@@ -2,7 +2,7 @@ import type { Test } from '@lvce-editor/test-with-playwright'
 
 export const name = 'chat-view.openai-message-with-markdown-ascii-linux'
 
-export const test: Test = async ({ Chat, Command, expect, FileSystem, Locator, Workspace }) => {
+export const test: Test = async ({ Chat, Command, expect, FileSystem, Locator }) => {
   const linuxArt = ['       .--.', '      |o_o |', '      |:_/ |', '     //   \\ \\', '    (|     | )', "   /'\\_   _/`\\", '   \\___)=(___/'].join(
     '\n',
   )
@@ -10,7 +10,7 @@ export const test: Test = async ({ Chat, Command, expect, FileSystem, Locator, W
   const mockText = `Here's an ASCII art depiction of the Linux mascot, Tux the penguin:\n\n\`\`\`\n${linuxArt}\n\`\`\`\n\nIf you meant something else related to Linux, just let me know!`
 
   const tmpDir = await FileSystem.getTmpDir()
-  await Workspace.setPath(tmpDir)
+  await Command.execute('Workspace.setUri', tmpDir)
   await Chat.show()
   await Chat.reset()
   await Chat.setStreamingEnabled(false)

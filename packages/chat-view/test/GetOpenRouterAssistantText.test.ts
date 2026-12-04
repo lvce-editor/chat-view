@@ -5,7 +5,7 @@ import { getOpenRouterAssistantText } from '../src/parts/GetOpenRouterAssistantT
 
 const uuidRegex = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i
 
-const parseJsonRequestBody = (body: unknown): any => {
+const parseJsonRequestBody = (body: unknown): unknown => {
   if (typeof body !== 'string') {
     return {}
   }
@@ -89,14 +89,16 @@ test('getOpenRouterAssistantText should return success result when response is o
     const requestId = getRequestIdFromInit(fetchInvocation?.[1])
     expect(requestId).toMatch(uuidRegex)
     const payload = parseJsonRequestBody((fetchInvocation?.[1] as RequestInit | undefined)?.body)
-    expect(payload.messages).toEqual([
-      { content: 'hello', role: 'user' },
-      { content: 'Hi! How can I help?', role: 'assistant' },
-      { content: 'Explain recursion.', role: 'user' },
-    ])
-    expect(payload.model).toBe('openrouter/model')
-    expect(payload.tool_choice).toBe('auto')
-    expect(payload.tools).toEqual([])
+    expect(payload).toMatchObject({
+      messages: [
+        { content: 'hello', role: 'user' },
+        { content: 'Hi! How can I help?', role: 'assistant' },
+        { content: 'Explain recursion.', role: 'user' },
+      ],
+      model: 'openrouter/model',
+      tool_choice: 'auto',
+      tools: [],
+    })
   } finally {
     globalThis.fetch = originalFetch
   }
@@ -139,10 +141,12 @@ test('getOpenRouterAssistantText should prepend system message when systemPrompt
       type: 'success',
     })
     const payload = parseJsonRequestBody((fetchInvocation?.[1] as RequestInit | undefined)?.body)
-    expect(payload.messages).toEqual([
-      { content: 'Respond as a code reviewer.', role: 'system' },
-      { content: 'hello', role: 'user' },
-    ])
+    expect(payload).toMatchObject({
+      messages: [
+        { content: 'Respond as a code reviewer.', role: 'system' },
+        { content: 'hello', role: 'user' },
+      ],
+    })
   } finally {
     globalThis.fetch = originalFetch
   }
@@ -206,7 +210,7 @@ test('getOpenRouterAssistantText should omit disabled tools from request payload
       type: 'success',
     })
     const payload = parseJsonRequestBody((fetchInvocation?.[1] as RequestInit | undefined)?.body)
-    expect(payload.tools).toEqual([])
+    expect(payload).toMatchObject({ tools: [] })
     expect(mockChatToolRpc.invocations).toEqual([['ChatTool.getTools']])
   } finally {
     globalThis.fetch = originalFetch

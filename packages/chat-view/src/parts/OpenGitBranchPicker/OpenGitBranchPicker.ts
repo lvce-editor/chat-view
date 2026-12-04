@@ -15,7 +15,8 @@ export const openGitBranchPicker = async (state: ChatState): Promise<ChatState> 
   const visibleState = await refreshGitBranchPickerVisibility(state)
   const selectedSession = getSelectedSession(visibleState.sessions, visibleState.selectedSessionId)
   const fallbackBranchName = selectedSession?.branchName || ''
-  if (visibleState.viewMode !== 'chat-focus' || (!visibleState.gitBranchPickerVisible && !fallbackBranchName)) {
+  const canShowBranchPicker = visibleState.gitBranchPickerVisible || fallbackBranchName
+  if (!canShowBranchPicker || visibleState.viewMode !== 'chat-focus') {
     return {
       ...visibleState,
       gitBranchPickerOpen: false,

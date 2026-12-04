@@ -15,10 +15,8 @@ export const handleMouseOut = async (state: ChatState, name: string, relatedName
     return state
   }
   const isLeavingOverlay = InputName.isComposerAttachmentPreviewOverlayInputName(name)
-  if (!isLeavingOverlay) {
-    return state
-  }
   if (
+    !isLeavingOverlay ||
     InputName.isComposerAttachmentPreviewOverlayInputName(relatedName) ||
     isCurrentAttachmentTarget(relatedName, composerAttachmentPreviewOverlayAttachmentId)
   ) {

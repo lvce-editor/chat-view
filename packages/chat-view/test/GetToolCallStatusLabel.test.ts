@@ -29,47 +29,22 @@ test('getToolCallStatusLabel should return not-found error message when availabl
   expect(result).toBe(' (error: File not found: src/missing.html)')
 })
 
-test('getToolCallStatusLabel should return not-found label without message', () => {
-  const toolCall = createToolCall({ status: 'not-found' })
-
-  const result = getToolCallStatusLabel(toolCall)
-
-  expect(result).toBe(' (not-found)')
-})
-
-test('getToolCallStatusLabel should return error label with message', () => {
-  const toolCall = createToolCall({
-    errorMessage: 'file is outside workspace',
-    status: 'error',
-  })
-
-  const result = getToolCallStatusLabel(toolCall)
-
-  expect(result).toBe(' (error: file is outside workspace)')
-})
-
-test('getToolCallStatusLabel should return generic error label without message', () => {
-  const toolCall = createToolCall({ status: 'error' })
-
-  const result = getToolCallStatusLabel(toolCall)
-
-  expect(result).toBe(' (error)')
-})
-
-test('getToolCallStatusLabel should return empty label for success status', () => {
-  const toolCall = createToolCall({ status: 'success' })
-
-  const result = getToolCallStatusLabel(toolCall)
-
-  expect(result).toBe('')
-})
-
-test('getToolCallStatusLabel should return in progress label', () => {
-  const toolCall = createToolCall({ status: 'in-progress' })
-
-  const result = getToolCallStatusLabel(toolCall)
-
-  expect(result).toBe(' (in progress)')
+test.each([
+  { description: 'return not-found label without message', expected: ' (not-found)', fields: { status: 'not-found' } },
+  {
+    description: 'return error label with message',
+    expected: ' (error: file is outside workspace)',
+    fields: {
+      errorMessage: 'file is outside workspace',
+      status: 'error',
+    },
+  },
+  { description: 'return generic error label without message', expected: ' (error)', fields: { status: 'error' } },
+  { description: 'return empty label for success status', expected: '', fields: { status: 'success' } },
+  { description: 'return in progress label', expected: ' (in progress)', fields: { status: 'in-progress' } },
+] as const)('getToolCallStatusLabel should $description', ({ expected, fields }) => {
+  const result = getToolCallStatusLabel(createToolCall(fields))
+  expect(result).toBe(expected)
 })
 
 test('getToolCallStatusLabel should return canceled label', () => {

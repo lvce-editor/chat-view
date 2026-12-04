@@ -1,5 +1,6 @@
 import { type VirtualDomNode, mergeClassNames, VirtualDomElements } from '@lvce-editor/virtual-dom-worker'
 import type { ComposerAttachment } from '../ComposerAttachment/ComposerAttachment.ts'
+import * as ChatStrings from '../ChatStrings/ChatStrings.ts'
 import * as Strings from '../ChatStrings/ChatStrings.ts'
 import * as ClassNames from '../ClassNames/ClassNames.ts'
 import * as DomEventListenerFunctions from '../DomEventListenerFunctions/DomEventListenerFunctions.ts'
@@ -49,7 +50,7 @@ export const getComposerAttachmentPreviewOverlayVirtualDom = (
     ? getImageCouldNotBeLoadedDom()
     : [
         {
-          alt: `Large image preview for ${attachment.name}`,
+          alt: ChatStrings.largeImagePreviewFor(attachment.name),
           childCount: 0,
           className: ClassNames.ChatComposerAttachmentPreviewOverlayImage,
           name: InputName.ComposerAttachmentPreviewOverlay,

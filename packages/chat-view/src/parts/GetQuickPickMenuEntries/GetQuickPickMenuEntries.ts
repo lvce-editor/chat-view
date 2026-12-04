@@ -1,3 +1,3 @@
-export const getQuickPickMenuEntries = (): readonly any[] => {
+export const getQuickPickMenuEntries = (): readonly never[] => {
   return []
 }

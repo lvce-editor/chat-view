@@ -253,7 +253,7 @@ const getResponseOutputText = (parsed: unknown): string => {
       }
       const partType = getObjectProperty(part, 'type')
       const text = getObjectProperty(part, 'text')
-      if ((partType === 'output_text' || partType === 'text') && typeof text === 'string') {
+      if (typeof text === 'string' && (partType === 'output_text' || partType === 'text')) {
         chunks.push(text)
       }
     }
@@ -352,10 +352,12 @@ const updateToolCallAccumulator = (
           : {}),
       name,
     }
-    if (JSON.stringify(next) !== JSON.stringify(current)) {
-      nextAccumulator[index] = next
-      changed = true
+    if (JSON.stringify(next) === JSON.stringify(current)) {
+      continue
     }
+
+    nextAccumulator[index] = next
+    changed = true
   }
   if (!changed) {
     return undefined
@@ -816,11 +818,11 @@ export const getOpenApiAssistantText = async (
     webSearchEnabled = false,
     workspaceUri = '',
   } = options ?? { stream: false }
-  const openAiInput: any[] = messages.map((message) => ({
+  const openAiInput: Readonly<Record<string, unknown>>[] = messages.map((message) => ({
     content: getChatMessageOpenAiContent(message),
     role: message.role,
   }))
-  const tools = await getBasicChatTools(agentMode, questionToolEnabled, toolEnablement)
+  const tools = await getBasicChatTools({ agentMode, questionToolEnabled, toolEnablement })
   const safeMaxToolCalls = Math.max(1, maxToolCalls)
   const maxToolIterations = safeMaxToolCalls - 1
   let previousResponseId: string | undefined

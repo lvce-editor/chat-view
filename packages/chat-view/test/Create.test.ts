@@ -6,8 +6,7 @@ import * as StatusBarStates from '../src/parts/StatusBarStates/StatusBarStates.t
 test('create should store state with the given uid', () => {
   const uid = 123
   Create.create(uid, 10, 20, 300, 400, 0, '')
-  const result = StatusBarStates.get(uid)
-  const { newState } = result
+  const { newState } = StatusBarStates.get(uid)
   const newStateTyped: ChatState = newState
   expect(newStateTyped).toBeDefined()
 })
@@ -15,8 +14,7 @@ test('create should store state with the given uid', () => {
 test('create should show run mode by default', () => {
   const uid = 124
   Create.create(uid, 10, 20, 300, 400, 0, '')
-  const result = StatusBarStates.get(uid)
-  const { newState } = result
+  const { newState } = StatusBarStates.get(uid)
   const newStateTyped: ChatState = newState
   expect(newStateTyped.reasoningEffort).toBe('medium')
   expect(newStateTyped.reasoningPickerEnabled).toBe(false)
@@ -29,8 +27,7 @@ test('create should show run mode by default', () => {
 test('create should enable responsive picker visibility by default', () => {
   const uid = 125
   Create.create(uid, 10, 20, 300, 400, 0, '')
-  const result = StatusBarStates.get(uid)
-  const { newState } = result
+  const { newState } = StatusBarStates.get(uid)
   const newStateTyped: ChatState = newState
   expect(newStateTyped.responsivePickerVisibilityEnabled).toBe(true)
 })

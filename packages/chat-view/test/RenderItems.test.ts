@@ -39,10 +39,10 @@ test('renderItems should honor visible primary controls from state', () => {
   }
   const result = RenderItems.renderItems(oldState, newState)
   const dom = result[2]
-  const primaryControls = dom.find((node: any) => node.className === ClassNames.ChatSendAreaPrimaryControls)
-  const agentModePickerToggle = dom.find((node: any) => node.name === 'agent-mode-picker-toggle')
-  const modelPickerToggle = dom.find((node: any) => node.name === 'model-picker-toggle')
-  const overflowToggle = dom.find((node: any) => node.name === 'primary-controls-overflow')
+  const primaryControls = dom.find((node) => node.className === ClassNames.ChatSendAreaPrimaryControls)
+  const agentModePickerToggle = dom.find((node) => node.name === 'agent-mode-picker-toggle')
+  const modelPickerToggle = dom.find((node) => node.name === 'model-picker-toggle')
+  const overflowToggle = dom.find((node) => node.name === 'primary-controls-overflow')
   expect(primaryControls).toMatchObject({
     childCount: 2,
     className: ClassNames.ChatSendAreaPrimaryControls,

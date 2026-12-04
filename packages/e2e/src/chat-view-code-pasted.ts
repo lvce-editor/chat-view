@@ -2,8 +2,9 @@
 
 import type { Test } from '@lvce-editor/test-with-playwright'
 
-export const name = 'chat-view.long-message'
+export const name = 'chat-view-code-pasted'
 
+// Requires the full editor chat integration and its worker commands.
 export const skip = 1
 
 export const test: Test = async ({ Chat, expect, Locator }) => {

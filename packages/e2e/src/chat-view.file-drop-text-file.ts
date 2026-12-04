@@ -21,5 +21,6 @@ export const test: Test = async ({ Chat, Command, DragAndDrop, expect, Locator }
   await expect(attachments).toBeVisible()
   await expect(attachment).toHaveCount(1)
   await expect(removeButton).toHaveCount(1)
-  await expect(attachment.first()).toHaveText('xText file · notes.txt')
+  const firstAttachment = attachment.nth(0)
+  await expect(firstAttachment).toHaveText('xText file · notes.txt')
 }

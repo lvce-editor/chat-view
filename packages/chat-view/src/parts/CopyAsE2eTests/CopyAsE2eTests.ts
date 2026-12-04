@@ -4,7 +4,7 @@ import { escape } from './Escape/Escape.ts'
 import { toFinalMessages } from './ToFinalMessages/ToFinalMessages.ts'
 
 export const copyAsE2eTests = (events: readonly ChatViewEvent[]): string => {
-  const messages = toFinalMessages(events).filter((message) => (message.role === 'assistant' ? !message.inProgress : true))
+  const messages = toFinalMessages(events).filter((message) => message.role !== 'assistant' || !message.inProgress)
   const lines: string[] = []
   lines.push("import type { Test } from '@lvce-editor/test-with-playwright'")
   lines.push('')

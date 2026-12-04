@@ -14,6 +14,7 @@ interface AuthState {
   readonly userState: 'loggedIn' | 'loggingIn' | 'loggedOut' | 'loggingOut'
 }
 
+// Requires the full editor chat integration and its worker commands.
 export const skip = 1
 
 export const test: Test = async ({ Chat, Command, expect, Locator }) => {

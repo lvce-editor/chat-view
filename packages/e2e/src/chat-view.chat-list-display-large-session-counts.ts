@@ -8,6 +8,7 @@ const getTitle = (index: number): string => {
   return `Chat ${index + 1}`
 }
 
+// Requires the full editor chat integration and its worker commands.
 export const skip = 1
 
 export const test: Test = async ({ Chat, Command, expect, Locator }) => {
@@ -28,15 +29,16 @@ export const test: Test = async ({ Chat, Command, expect, Locator }) => {
     const sessionTitle0 = sessionTitles.nth(0)
     await expect(sessionTitle0).toHaveText(getTitle(0))
 
-    if (count > 3) {
-      await Command.execute('Chat.handleClick', 'chat-list-show-more')
-      await expect(sessionTitles).toHaveCount(count)
-      const middleSessionTitle = sessionTitles.nth(Math.floor(count / 2) - 1)
-      await expect(middleSessionTitle).toHaveText(getTitle(Math.floor(count / 2) - 1))
-      const sessionTitleCount1 = sessionTitles.nth(count - 1)
-      await expect(sessionTitleCount1).toHaveText(getTitle(count - 1))
-      await Command.execute('Chat.handleClick', 'chat-list-show-more')
-      await expect(sessionTitles).toHaveCount(3)
+    if (count <= 3) {
+      continue
     }
+    await Command.execute('Chat.handleClick', 'chat-list-show-more')
+    await expect(sessionTitles).toHaveCount(count)
+    const middleSessionTitle = sessionTitles.nth(Math.floor(count / 2) - 1)
+    await expect(middleSessionTitle).toHaveText(getTitle(Math.floor(count / 2) - 1))
+    const sessionTitleCount1 = sessionTitles.nth(count - 1)
+    await expect(sessionTitleCount1).toHaveText(getTitle(count - 1))
+    await Command.execute('Chat.handleClick', 'chat-list-show-more')
+    await expect(sessionTitles).toHaveCount(3)
   }
 }

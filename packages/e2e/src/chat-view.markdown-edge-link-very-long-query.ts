@@ -1,13 +1,13 @@
 /* eslint-disable @cspell/spellchecker */
 import type { Test } from '@lvce-editor/test-with-playwright'
 
-export const name = 'chat-view.markdown-edge.link-very-long-query'
+export const name = 'chat-view.markdown-edge-link-very-long-query'
 
-export const test: Test = async ({ Chat, Command, expect, FileSystem, Locator, Workspace }) => {
+export const test: Test = async ({ Chat, Command, expect, FileSystem, Locator }) => {
   const longQuery = `q=${'searchterm-'.repeat(400)}`
   const longUrl = `https://example.com/find?${longQuery}`
   const tmpDir = await FileSystem.getTmpDir()
-  await Workspace.setPath(tmpDir)
+  await Command.execute('Workspace.setUri', tmpDir)
   await Chat.show()
   await Chat.reset()
   await Chat.setStreamingEnabled(false)

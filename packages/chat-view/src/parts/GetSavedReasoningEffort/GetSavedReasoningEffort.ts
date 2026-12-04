@@ -7,10 +7,7 @@ export const getSavedReasoningEffort = (savedState: unknown): ReasoningEffort | 
     return undefined
   }
   const { reasoningEffort } = savedState as Partial<SavedState>
-  if (typeof reasoningEffort !== 'string') {
-    return undefined
-  }
-  if (!isReasoningEffort(reasoningEffort)) {
+  if (typeof reasoningEffort !== 'string' || !isReasoningEffort(reasoningEffort)) {
     return undefined
   }
   return reasoningEffort

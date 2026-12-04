@@ -1,6 +1,6 @@
 import type { Test } from '@lvce-editor/test-with-playwright'
 
-export const name = 'chat-view.new-line-1'
+export const name = 'chat-view.new-line-0'
 
 export const test: Test = async ({ Chat, expect, Locator }) => {
   // arrange

@@ -62,30 +62,13 @@ test('parseHtmlToVirtualDom should keep img src attribute', () => {
   })
 })
 
-test('parseHtmlToVirtualDom should sanitize javascript img src', () => {
-  const result = ParseHtmlToVirtualDom.parseHtmlToVirtualDom('<img src="javascript:alert(1)" />')
-
-  expect(result[0]).toEqual({
-    childCount: 0,
-    src: '#',
-    type: VirtualDomElements.Img,
-  })
-})
-
-test('parseHtmlToVirtualDom should sanitize data img src', () => {
+test.each([
+  { scheme: 'javascript', src: 'javascript:alert(1)' },
   // eslint-disable-next-line @cspell/spellchecker
-  const result = ParseHtmlToVirtualDom.parseHtmlToVirtualDom('<img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUg==" />')
-
-  expect(result[0]).toEqual({
-    childCount: 0,
-    src: '#',
-    type: VirtualDomElements.Img,
-  })
-})
-
-test('parseHtmlToVirtualDom should sanitize blob img src', () => {
-  const result = ParseHtmlToVirtualDom.parseHtmlToVirtualDom('<img src="blob:https://example.com/abc-123" />')
-
+  { scheme: 'data', src: 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUg==' },
+  { scheme: 'blob', src: 'blob:https://example.com/abc-123' },
+] as const)('parseHtmlToVirtualDom should sanitize $scheme img src', ({ src }) => {
+  const result = ParseHtmlToVirtualDom.parseHtmlToVirtualDom(`<img src="${src}" />`)
   expect(result[0]).toEqual({
     childCount: 0,
     src: '#',

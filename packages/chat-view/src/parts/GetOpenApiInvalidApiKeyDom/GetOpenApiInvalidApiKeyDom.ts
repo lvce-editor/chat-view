@@ -1,4 +1,5 @@
 import { type VirtualDomNode, mergeClassNames, VirtualDomElements, text } from '@lvce-editor/virtual-dom-worker'
+import * as ChatStrings from '../ChatStrings/ChatStrings.ts'
 import * as ClassNames from '../ClassNames/ClassNames.ts'
 import * as DomEventListenerFunctions from '../DomEventListenerFunctions/DomEventListenerFunctions.ts'
 import { OpenOpenApiApiKeySettings } from '../OpenApiApiKeyNames/OpenApiApiKeyNames.ts'
@@ -18,5 +19,5 @@ const settingsButtonNode: VirtualDomNode = {
 }
 
 export const getOpenApiInvalidApiKeyDom = (): readonly VirtualDomNode[] => {
-  return [actionsNode, settingsButtonNode, text('Settings')]
+  return [actionsNode, settingsButtonNode, text(ChatStrings.settings())]
 }

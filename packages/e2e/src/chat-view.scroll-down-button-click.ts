@@ -1,6 +1,6 @@
 import type { Test } from '@lvce-editor/test-with-playwright'
 
-export const name = 'chat-view.scroll-down-button-hidden-when-at-bottom'
+export const name = 'chat-view.scroll-down-button-click'
 
 const getMockMessages = (): readonly { readonly id: string; readonly role: 'user' | 'assistant'; readonly text: string; readonly time: string }[] => {
   return Array.from({ length: 80 }, (_, index) => ({

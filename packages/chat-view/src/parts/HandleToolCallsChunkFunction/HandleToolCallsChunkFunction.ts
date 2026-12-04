@@ -16,13 +16,7 @@ export const handleToolCallsChunkFunction = async (
 ): Promise<HandleTextChunkState> => {
   const liveState = get(uid)?.newState || handleTextChunkState.latestState
   const selectedSession = liveState.sessions.find((session) => session.id === sessionId)
-  if (!selectedSession) {
-    return {
-      latestState: liveState,
-      previousState: liveState,
-    }
-  }
-  if (getChatSessionStatus(selectedSession, liveState.messages) === 'stopped') {
+  if (!selectedSession || getChatSessionStatus(selectedSession, liveState.messages) === 'stopped') {
     return {
       latestState: liveState,
       previousState: liveState,

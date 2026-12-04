@@ -1,6 +1,7 @@
 import { type VirtualDomNode, text, VirtualDomElements } from '@lvce-editor/virtual-dom-worker'
 import type { ChatSession } from '../ChatSession/ChatSession.ts'
 import type { Project } from '../Project/Project.ts'
+import * as ChatStrings from '../ChatStrings/ChatStrings.ts'
 import * as ClassNames from '../ClassNames/ClassNames.ts'
 import * as DomEventListenerFunctions from '../DomEventListenerFunctions/DomEventListenerFunctions.ts'
 import { getBackToChatsButtonDom } from '../GetBackToChatsButtonDom/GetBackToChatsButtonDom.ts'
@@ -52,7 +53,7 @@ export const getProjectListDom = (
     },
     ...projectGroups.flat(),
     projectAddButtonNode,
-    text('+ Add Project'),
+    text(`+ ${ChatStrings.addProject()}`),
     ...backToChatsButtonDom,
   ]
 }

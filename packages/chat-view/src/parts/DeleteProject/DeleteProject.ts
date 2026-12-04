@@ -26,7 +26,7 @@ const ensureExpandedProject = (
   selectedProjectId: string,
   visibleSessions: readonly ChatSession[],
 ): readonly string[] => {
-  if (state.viewMode !== 'chat-focus' || !selectedProjectId || visibleSessions.length === 0 || projectExpandedIds.includes(selectedProjectId)) {
+  if (!selectedProjectId || state.viewMode !== 'chat-focus' || visibleSessions.length === 0 || projectExpandedIds.includes(selectedProjectId)) {
     return projectExpandedIds
   }
   return [...projectExpandedIds, selectedProjectId]

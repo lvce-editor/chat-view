@@ -4,7 +4,7 @@ export const setSearchEnabled = (state: ChatState, searchEnabled: boolean): Chat
   return {
     ...state,
     searchEnabled,
-    searchFieldVisible: searchEnabled ? state.searchFieldVisible : false,
+    searchFieldVisible: searchEnabled && state.searchFieldVisible,
     searchValue: searchEnabled ? state.searchValue : '',
   }
 }

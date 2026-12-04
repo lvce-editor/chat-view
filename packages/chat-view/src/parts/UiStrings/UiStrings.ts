@@ -104,3 +104,15 @@ export const UseADifferentModelIfThisOneIsSaturated = 'Use a different model if 
 export const BackendUrlRequiredMessage = 'Backend URL is not configured. Configure your backend URL and try again.'
 export const BackendAccessTokenRequiredMessage = 'You are not logged in. Click Login to continue.'
 export const BackendCompletionFailedMessage = 'Backend completion request failed.'
+
+export const AttachmentPreviewFor = 'Attachment preview for {name}'
+
+export const ImagePreviewFor = 'Image preview for {name}'
+
+export const LargeImagePreviewFor = 'Large image preview for {name}'
+
+export const MoreControls = 'More controls'
+
+export const NewChatInProject = 'New chat in this project'
+
+export const ToolCallsLabel = 'tools'

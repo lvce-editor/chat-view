@@ -31,7 +31,7 @@ export const test: Test = async ({ Chat, Command, DragAndDrop, expect, Locator }
   await Chat.handleSubmit()
 
   const userMessages = Locator('.ChatMessages .MessageUser')
-  const textMessage = userMessages.first()
+  const textMessage = userMessages.nth(0)
   const imageMessageContents = Locator('.ChatMessages .MessageUser .ChatMessageContent.ChatImageMessageContent')
   const images = Locator('.ChatMessages .MessageUser .ChatMessageImage')
 
@@ -39,8 +39,10 @@ export const test: Test = async ({ Chat, Command, DragAndDrop, expect, Locator }
   await expect(textMessage).toHaveText('Please review these images')
   await expect(imageMessageContents).toHaveCount(50)
   await expect(images).toHaveCount(50)
-  await expect(images.first()).toHaveAttribute('alt', 'photo-1.svg')
-  await expect(images.first()).toHaveAttribute('src', svgPreviewSrc)
+  const firstImage = images.nth(0)
+  await expect(firstImage).toHaveAttribute('alt', 'photo-1.svg')
+  const firstImage2 = images.nth(0)
+  await expect(firstImage2).toHaveAttribute('src', svgPreviewSrc)
   const image49 = images.nth(49)
   await expect(image49).toHaveAttribute('alt', 'photo-50.svg')
   await expect(image49).toHaveAttribute('src', svgPreviewSrc)

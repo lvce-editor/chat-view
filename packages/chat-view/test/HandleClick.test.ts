@@ -297,19 +297,14 @@ test('handleClick should ignore deleting the blank project', async () => {
   expect(result).toBe(state)
 })
 
-test('handleClick should ignore empty action name', async () => {
+test.each([
+  { action: '', description: 'empty action name' },
+  { action: 'session:missing', description: 'an unknown session' },
+] as const)('handleClick should ignore $description', async ({ action }) => {
   using mockChatStorageRpc = registerMockChatStorageRpc()
   expect(mockChatStorageRpc).toBeDefined()
   const state: ChatState = createDefaultState()
-  const result = await HandleClick.handleClick(state, '')
-  expect(result).toBe(state)
-})
-
-test('handleClick should ignore selecting unknown session', async () => {
-  using mockChatStorageRpc = registerMockChatStorageRpc()
-  expect(mockChatStorageRpc).toBeDefined()
-  const state: ChatState = createDefaultState()
-  const result = await HandleClick.handleClick(state, 'session:missing')
+  const result = await HandleClick.handleClick(state, action)
   expect(result).toBe(state)
 })
 
@@ -936,7 +931,7 @@ test('handleClick should create pull request for completed background session', 
     'Main.openUri': async () => {},
   })
   using mockExtensionManagementRpc = ExtensionManagementWorker.registerMockRpc({
-    'Extensions.executeCommand': async (id: string, payload: any) => {
+    'Extensions.executeCommand': async (id: string, payload: unknown) => {
       expect(id).toBe('Chat.createPullRequest')
       expect(payload).toEqual({
         branchName: 'chat/session-1',

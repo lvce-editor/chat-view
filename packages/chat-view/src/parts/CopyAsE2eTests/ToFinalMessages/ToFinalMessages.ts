@@ -21,23 +21,24 @@ export const toFinalMessages = (events: readonly ChatViewEvent[]): readonly Chat
       order.push(event.message.id)
       continue
     }
-    if (event.type === 'chat-message-updated') {
-      const message = byId.get(event.messageId)
-      if (!message) {
-        continue
-      }
-      byId.set(event.messageId, {
-        ...message,
-        ...(event.inProgress !== undefined && {
-          inProgress: event.inProgress,
-        }),
-        text: event.text,
-        time: event.time,
-        ...(event.toolCalls !== undefined && {
-          toolCalls: event.toolCalls,
-        }),
-      })
+    if (event.type !== 'chat-message-updated') {
+      continue
     }
+    const message = byId.get(event.messageId)
+    if (!message) {
+      continue
+    }
+    byId.set(event.messageId, {
+      ...message,
+      ...(event.inProgress !== undefined && {
+        inProgress: event.inProgress,
+      }),
+      text: event.text,
+      time: event.time,
+      ...(event.toolCalls !== undefined && {
+        toolCalls: event.toolCalls,
+      }),
+    })
   }
   return order.map((id) => byId.get(id)).filter((message) => !!message)
 }

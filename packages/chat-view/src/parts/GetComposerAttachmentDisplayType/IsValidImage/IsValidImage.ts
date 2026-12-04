@@ -2,7 +2,7 @@ import { isValidJpeg } from '../IsValidJpeg/IsValidJpeg.ts'
 import { isValidPng } from '../IsValidPng/IsValidPng.ts'
 
 export const isValidImage = async (blob: Blob, mimeType: string): Promise<boolean> => {
-  if (mimeType.startsWith('image/') && mimeType !== 'image/png' && mimeType !== 'image/jpeg') {
+  if (mimeType !== 'image/png' && mimeType !== 'image/jpeg' && mimeType.startsWith('image/')) {
     return true
   }
   switch (mimeType) {
