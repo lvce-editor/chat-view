@@ -42,7 +42,7 @@ export const listChatSessions = async (): Promise<readonly ChatSession[]> => {
 }
 
 export const getChatSession = async (id: string): Promise<ChatSession | undefined> => {
-  const session = (await ChatStorageWorker.invoke('ChatStorage.getSession', id)) as ChatSession | undefined
+  const session = (await ChatStorageWorker.getSession(id)) as ChatSession | undefined
   if (!session) {
     return undefined
   }
@@ -104,7 +104,8 @@ export const saveChatSession = async (session: ChatSession): Promise<void> => {
         projectId: session.projectId,
       }
     : value
-  await ChatStorageWorker.invoke('ChatStorage.setSession', sessionValue)
+  // Keep the tool-call status used by the chat view in saved sessions.
+  await ChatStorageWorker.setSession(sessionValue as Parameters<typeof ChatStorageWorker.setSession>[0])
 }
 
 export const saveChatSessionPreservingMessages = async (session: ChatSession, messages?: ChatSession['messages']): Promise<ChatSession> => {

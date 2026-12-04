@@ -37,9 +37,9 @@ export interface NetworkStreamingApiRequestSuccessResult {
 export type NetworkStreamingApiRequestResult = NetworkStreamingApiRequestSuccessResult | NetworkApiRequestErrorResult
 
 export const makeApiRequest = async (options: Readonly<MakeApiRequestOptions>): Promise<NetworkApiRequestResult> => {
-  return ChatNetworkWorker.invoke('ChatNetwork.makeApiRequest', options) as Promise<NetworkApiRequestResult>
+  return ChatNetworkWorker.makeApiRequest(options) as Promise<NetworkApiRequestResult>
 }
 
 export const makeStreamingApiRequest = async (options: Readonly<MakeApiRequestOptions>): Promise<NetworkStreamingApiRequestResult> => {
-  return ChatNetworkWorker.invoke('ChatNetwork.makeStreamingApiRequest', options) as Promise<NetworkStreamingApiRequestResult>
+  return ChatNetworkWorker.makeStreamingApiRequest(options) as Promise<NetworkStreamingApiRequestResult>
 }

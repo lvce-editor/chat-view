@@ -226,7 +226,7 @@ test.skip('handleInput should append a handle-input event for composer changes',
 
   await handleInput(state, Composer, 'hello')
 
-  const events = (await ChatStorageWorker.invoke('ChatStorage.getEvents', 'session-9')) as readonly {
+  const events = (await ChatStorageWorker.getEvents('session-9')) as readonly {
     readonly type: string
     readonly value?: string
   }[]
