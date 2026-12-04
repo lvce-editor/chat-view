@@ -8,23 +8,23 @@ const assert = (condition: unknown, message: string): void => {
   }
 }
 
+// Requires the full editor chat integration and its worker commands.
 export const skip = 1
 
-export const test: Test = async ({ Chat, ChatDebug, Command, expect, FileSystem, Locator, SideBar, Workspace }) => {
+export const test: Test = async ({ Chat, ChatDebug, Command, expect, FileSystem, Locator, SideBar }) => {
   await SideBar.hide()
   const tmpDir = await FileSystem.getTmpDir()
   const folderName = 'generated-folder'
   const folderUri = `${tmpDir}/${folderName}`
 
-  await Workspace.setPath(tmpDir)
+  await Command.execute('Workspace.setUri', tmpDir)
   await Chat.show()
   await Chat.reset()
   await Chat.setStreamingEnabled(false)
   await Chat.useMockApi()
   await Chat.handleModelChange('openapi/gpt-4.1-mini')
   await Chat.mockOpenApiRequestReset()
-  // @ts-ignore
-  await Chat.mockOpenApiSetResponse([
+  await Command.execute('Chat.mockOpenApiSetResponse', [
     {
       toolCall: {
         arguments: {
@@ -36,7 +36,7 @@ export const test: Test = async ({ Chat, ChatDebug, Command, expect, FileSystem,
     {
       text: `Created ${folderName}.`,
     },
-  ] as any)
+  ])
 
   await Chat.handleInput(`Create the ${folderName} directory in the workspace`)
   await Chat.handleSubmit()
@@ -71,7 +71,7 @@ export const test: Test = async ({ Chat, ChatDebug, Command, expect, FileSystem,
         role: 'user',
       },
       {
-        arguments: '{"uri":"memfs:///workspace/generated-folder"}',
+        arguments: `{"uri":"${tmpDir}/generated-folder"}`,
         call_id: 'call_2c669eff2b669d6c2e66a225',
         name: 'create_directory',
         type: 'function_call',

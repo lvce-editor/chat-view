@@ -21,7 +21,7 @@ const isTextFile = (name: string, mimeType: string): boolean => {
 }
 
 const isValidImage = async (blob: Blob, mimeType: string): Promise<boolean> => {
-  if (mimeType.startsWith('image/') && mimeType !== 'image/png' && mimeType !== 'image/jpeg') {
+  if (mimeType !== 'image/png' && mimeType !== 'image/jpeg' && mimeType.startsWith('image/')) {
     return true
   }
   if (typeof createImageBitmap !== 'function') {

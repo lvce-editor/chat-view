@@ -399,3 +399,15 @@ export const backendUrlRequiredMessage = i18nString(UiStrings.BackendUrlRequired
 export const backendAccessTokenRequiredMessage = i18nString(UiStrings.BackendAccessTokenRequiredMessage)
 
 export const backendCompletionFailedMessage = i18nString(UiStrings.BackendCompletionFailedMessage)
+
+export const attachmentPreviewFor = (name: string): string => i18nString(UiStrings.AttachmentPreviewFor).replace('{name}', () => name)
+
+export const imagePreviewFor = (name: string): string => i18nString(UiStrings.ImagePreviewFor).replace('{name}', () => name)
+
+export const largeImagePreviewFor = (name: string): string => i18nString(UiStrings.LargeImagePreviewFor).replace('{name}', () => name)
+
+export const moreControls = (): string => i18nString(UiStrings.MoreControls)
+
+export const newChatInProject = (): string => i18nString(UiStrings.NewChatInProject)
+
+export const toolCallsLabel = (): string => i18nString(UiStrings.ToolCallsLabel)

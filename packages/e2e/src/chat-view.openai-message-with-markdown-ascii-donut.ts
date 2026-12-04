@@ -2,7 +2,7 @@ import type { Test } from '@lvce-editor/test-with-playwright'
 
 export const name = 'chat-view.openai-message-with-markdown-ascii-donut'
 
-export const test: Test = async ({ Chat, Command, expect, FileSystem, Locator, Workspace }) => {
+export const test: Test = async ({ Chat, Command, expect, FileSystem, Locator }) => {
   const donutArt = [
     '        _..----.._',
     "      .'          '.",
@@ -17,7 +17,7 @@ export const test: Test = async ({ Chat, Command, expect, FileSystem, Locator, W
   const mockText = `Here\u{2019}s an ASCII art representation of a donut:\n\n\`\`\`\n${donutArt}\n\`\`\`\n\nFeel free to let me know if you\u{2019}d like something different!`
 
   const tmpDir = await FileSystem.getTmpDir()
-  await Workspace.setPath(tmpDir)
+  await Command.execute('Workspace.setUri', tmpDir)
   await Chat.show()
   await Chat.reset()
   await Chat.setStreamingEnabled(false)

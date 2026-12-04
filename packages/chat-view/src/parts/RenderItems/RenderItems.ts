@@ -2,7 +2,10 @@ import { ViewletCommand } from '@lvce-editor/constants'
 import type { ChatState } from '../ChatState/ChatState.ts'
 import { getChatVirtualDom } from '../GetChatViewDom/GetChatViewDom.ts'
 
-export const renderItems = (oldState: ChatState, newState: ChatState): any => {
+export const renderItems = (
+  oldState: ChatState,
+  newState: ChatState,
+): readonly [command: typeof ViewletCommand.SetDom2, uid: number, dom: ReturnType<typeof getChatVirtualDom>] => {
   const {
     addContextButtonEnabled,
     agentMode,

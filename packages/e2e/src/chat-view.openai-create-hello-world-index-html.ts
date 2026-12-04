@@ -12,11 +12,12 @@ const assertEqual = <T>(actual: T, expected: T, message: string): void => {
   }
 }
 
+// Requires the full editor chat integration and its worker commands.
 export const skip = 1
 
-export const test: Test = async ({ Chat, expect, FileSystem, Locator, Workspace }) => {
+export const test: Test = async ({ Chat, Command, expect, FileSystem, Locator }) => {
   const tmpDir = await FileSystem.getTmpDir()
-  await Workspace.setPath(tmpDir)
+  await Command.execute('Workspace.setUri', tmpDir)
   await Chat.show()
   await Chat.reset()
   await Chat.setStreamingEnabled(true)

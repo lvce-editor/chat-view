@@ -2,6 +2,7 @@ import type { Test } from '@lvce-editor/test-with-playwright'
 
 export const name = 'chat-view.multi-chat-detail-navigation'
 
+// Requires the full editor chat integration and its worker commands.
 export const skip = 1
 
 export const test: Test = async ({ Chat, Command, expect, Locator }) => {
@@ -45,14 +46,9 @@ export const test: Test = async ({ Chat, Command, expect, Locator }) => {
   // Go back and open chat 1 detail. It should still show chat 1 messages.
   await Chat.handleClickBack()
   await expect(chatListItems).toHaveCount(2)
-  // @ts-ignore
-  const chatOneLabel = Locator('.ChatListItemLabel').filter({ hasText: 'Chat 1' })
+  const chatOneLabel = Locator('.ChatListItemLabel', { hasText: 'Chat 1' })
   await expect(chatOneLabel).toHaveCount(1)
-  const chatOneLabelName = await chatOneLabel.getAttribute('name')
-  if (!chatOneLabelName) {
-    throw new Error('chat one label is missing name attribute')
-  }
-  await Command.execute('Chat.handleClick', chatOneLabelName)
+  await Command.execute('TestFrameWork.performAction', chatOneLabel, 'click', { bubbles: true, button: 0, detail: 1 })
   await expect(backButton).toBeVisible()
   await expect(chatMessages).toHaveCount(2)
   await expect(chatMessage0).toContainText('chat-1-user')

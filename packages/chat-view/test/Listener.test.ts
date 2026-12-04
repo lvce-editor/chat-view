@@ -25,8 +25,8 @@ test('register should store the listener in state', () => {
   expect(Listener.state[id]).toBe(testListener)
 })
 
-let calledWith: ReadonlyArray<any> = []
-const argsListener = (...args: ReadonlyArray<any>): void => {
+let calledWith: ReadonlyArray<unknown> = []
+const argsListener = (...args: ReadonlyArray<unknown>): void => {
   calledWith = args
 }
 
@@ -54,7 +54,8 @@ test('execute should return undefined when listener is not found', () => {
 
 test('execute should throw when id is not a number', () => {
   expect(() => {
-    Listener.execute('not a number' as any)
+    const executeInvalidId: (id: never) => unknown = Listener.execute
+    executeInvalidId('not a number' as never)
   }).toThrow()
 })
 
@@ -108,7 +109,7 @@ test('register should return unique IDs', () => {
   expect(id1).not.toBe(id2)
 })
 
-let receivedArgs: ReadonlyArray<any> = []
+let receivedArgs: ReadonlyArray<unknown> = []
 
 const multiArgListener = (...args: readonly unknown[]): void => {
   receivedArgs = args

@@ -8,6 +8,6 @@ export const setShowRunMode = (state: ChatState, showRunMode: boolean): ChatStat
   })
   return {
     ...nextState,
-    runModePickerOpen: showRunMode && !nextState.hiddenPrimaryControls.includes('run-mode-picker-toggle') ? state.runModePickerOpen : false,
+    runModePickerOpen: showRunMode && !nextState.hiddenPrimaryControls.includes('run-mode-picker-toggle') && state.runModePickerOpen,
   }
 }

@@ -2,22 +2,22 @@ import type { Test } from '@lvce-editor/test-with-playwright'
 
 export const name = 'chat-view.openai-read-file-open-debug'
 
+// Requires the full editor chat integration and its worker commands.
 export const skip = 1
 
-export const test: Test = async ({ Chat, ChatDebug, expect, FileSystem, Locator, SideBar, Workspace }) => {
+export const test: Test = async ({ Chat, ChatDebug, Command, expect, FileSystem, Locator, SideBar }) => {
   await SideBar.hide()
   const tmpDir = await FileSystem.getTmpDir()
   const fileName = 'generated-file'
 
-  await Workspace.setPath(tmpDir)
+  await Command.execute('Workspace.setUri', tmpDir)
   await Chat.show()
   await Chat.reset()
   await Chat.setStreamingEnabled(false)
   await Chat.useMockApi()
   await Chat.handleModelChange('openapi/gpt-4.1-mini')
   await Chat.mockOpenApiRequestReset()
-  // @ts-ignore
-  await Chat.mockOpenApiSetResponse([
+  await Command.execute('Chat.mockOpenApiSetResponse', [
     {
       toolCall: {
         arguments: {
@@ -30,7 +30,7 @@ export const test: Test = async ({ Chat, ChatDebug, expect, FileSystem, Locator,
     {
       text: `Read the file.`,
     },
-  ] as any)
+  ])
 
   await Chat.handleInput(`Create the ${fileName} directory in the workspace`)
   await Chat.handleSubmit()
@@ -41,7 +41,6 @@ export const test: Test = async ({ Chat, ChatDebug, expect, FileSystem, Locator,
   await Chat.openDebugView()
   await ChatDebug.selectEventRow(2)
   await ChatDebug.openTabPayload()
-  // @ts-ignore
   await ChatDebug.shouldHavePayload({
     input: [
       {

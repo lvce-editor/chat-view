@@ -8,6 +8,7 @@ const createImageFiles = (count: number): readonly File[] => {
   return Array.from({ length: count }, (_, index) => new File([svgContent], `photo-${index + 1}.svg`, { type: 'image/svg+xml' }))
 }
 
+// Requires the full editor chat integration and its worker commands.
 export const skip = 1
 
 export const test: Test = async ({ Chat, Command, DragAndDrop, expect, Locator }) => {
@@ -27,7 +28,8 @@ export const test: Test = async ({ Chat, Command, DragAndDrop, expect, Locator }
 
   await expect(attachments).toBeVisible()
   await expect(attachment).toHaveCount(1000)
-  await expect(attachment.first()).toHaveText('Image · photo-1.svg')
+  const firstAttachment = attachment.nth(0)
+  await expect(firstAttachment).toHaveText('Image · photo-1.svg')
   const attachment999 = attachment.nth(999)
   await expect(attachment999).toHaveText('Image · photo-1000.svg')
 }

@@ -3,7 +3,7 @@ import * as Preferences from '../Preferences/Preferences.ts'
 export const loadUseOwnBackend = async (): Promise<boolean> => {
   try {
     const savedUseOwnBackend = await Preferences.get('chat.useOwnBackend')
-    return typeof savedUseOwnBackend === 'boolean' ? savedUseOwnBackend : true
+    return typeof savedUseOwnBackend !== 'boolean' || savedUseOwnBackend
   } catch {
     return true
   }

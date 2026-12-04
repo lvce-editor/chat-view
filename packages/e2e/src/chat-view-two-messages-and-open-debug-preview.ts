@@ -1,11 +1,11 @@
 import type { Test } from '@lvce-editor/test-with-playwright'
 
-export const name = 'chat-view.two-messages-and-open-debug-preview'
+export const name = 'chat-view-two-messages-and-open-debug-preview'
 
-export const test: Test = async ({ Chat, ChatDebug, expect, FileSystem, Locator, Workspace }) => {
+export const test: Test = async ({ Chat, ChatDebug, Command, expect, FileSystem, Locator }) => {
   // arrange
   const tmpDir = await FileSystem.getTmpDir()
-  await Workspace.setPath(tmpDir)
+  await Command.execute('Workspace.setUri', tmpDir)
   await Chat.show()
   await Chat.handleInput('hello from e2e')
   await Chat.handleSubmit()

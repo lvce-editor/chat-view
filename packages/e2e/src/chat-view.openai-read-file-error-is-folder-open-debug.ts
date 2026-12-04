@@ -2,22 +2,22 @@ import type { Test } from '@lvce-editor/test-with-playwright'
 
 export const name = 'chat-view.openai-read-file-error-is-folder-open-debug'
 
+// Requires the full editor chat integration and its worker commands.
 export const skip = 1
 
-export const test: Test = async ({ Chat, ChatDebug, expect, FileSystem, Locator, SideBar, Workspace }) => {
+export const test: Test = async ({ Chat, ChatDebug, Command, expect, FileSystem, Locator, SideBar }) => {
   await SideBar.hide()
   const tmpDir = await FileSystem.getTmpDir()
   // const fileName = 'generated-file'
 
-  await Workspace.setPath(tmpDir)
+  await Command.execute('Workspace.setUri', tmpDir)
   await Chat.show()
   await Chat.reset()
   await Chat.setStreamingEnabled(false)
   await Chat.useMockApi()
   await Chat.handleModelChange('openapi/gpt-4.1-mini')
   await Chat.mockOpenApiRequestReset()
-  // @ts-ignore
-  await Chat.mockOpenApiSetResponse([
+  await Command.execute('Chat.mockOpenApiSetResponse', [
     {
       toolCall: {
         arguments: {
@@ -29,7 +29,7 @@ export const test: Test = async ({ Chat, ChatDebug, expect, FileSystem, Locator,
     {
       text: `Some kind of error.`,
     },
-  ] as any)
+  ])
 
   await Chat.handleInput(`Read the ${tmpDir} file in the workspace`)
   await Chat.handleSubmit()
@@ -40,7 +40,6 @@ export const test: Test = async ({ Chat, ChatDebug, expect, FileSystem, Locator,
   await Chat.openDebugView()
   await ChatDebug.selectEventRow(2)
   await ChatDebug.openTabPayload()
-  // @ts-ignore
   await ChatDebug.shouldHavePayload({
     input: [
       {
@@ -51,21 +50,21 @@ export const test: Test = async ({ Chat, ChatDebug, expect, FileSystem, Locator,
       {
         content: [
           {
-            text: `Read the memfs:///workspace file in the workspace`,
+            text: `Read the ${tmpDir} file in the workspace`,
             type: 'input_text',
           },
         ],
         role: 'user',
       },
       {
-        arguments: '{"content":"test","uri":"memfs:///workspace/generated-file"}',
+        arguments: `{"content":"test","uri":"${tmpDir}/generated-file"}`,
         call_id: 'call_87de6ce986de6b5685de69c3',
         name: 'read_file',
         type: 'function_call',
       },
       {
         call_id: 'call_433f7188443f731b453f74ae',
-        output: '{"addedLines":1,"ok":true,"removedLines":0,"uri":"memfs:///workspace/generated-file"}',
+        output: `{"addedLines":1,"ok":true,"removedLines":0,"uri":"${tmpDir}/generated-file"}`,
         type: 'function_call_output',
       },
     ],

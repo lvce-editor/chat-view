@@ -13,10 +13,7 @@ const getSessionIndexFromListIndex = (listIndex: number, sessionCount: number, e
   if (listIndex < 3) {
     return listIndex
   }
-  if (listIndex === 3) {
-    return -1
-  }
-  if (!expanded) {
+  if (listIndex === 3 || !expanded) {
     return -1
   }
   const sessionIndex = listIndex - 1

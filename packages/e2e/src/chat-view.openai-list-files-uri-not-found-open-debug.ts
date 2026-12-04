@@ -1,21 +1,21 @@
 import type { Test } from '@lvce-editor/test-with-playwright'
 
-export const name = 'chat-view.openai-list-files-valid-uri-open-debug'
+export const name = 'chat-view.openai-list-files-uri-not-found-open-debug'
 
+// Requires the full editor chat integration and its worker commands.
 export const skip = 1
 
-export const test: Test = async ({ Chat, ChatDebug, expect, FileSystem, Locator, SideBar, Workspace }) => {
+export const test: Test = async ({ Chat, ChatDebug, Command, expect, FileSystem, Locator, SideBar }) => {
   await SideBar.hide()
   const tmpDir = await FileSystem.getTmpDir()
-  await Workspace.setPath(tmpDir)
+  await Command.execute('Workspace.setUri', tmpDir)
   await Chat.show()
   await Chat.reset()
   await Chat.setStreamingEnabled(false)
   await Chat.useMockApi()
   await Chat.handleModelChange('openapi/gpt-4.1-mini')
   await Chat.mockOpenApiRequestReset()
-  // @ts-ignore
-  await Chat.mockOpenApiSetResponse([
+  await Command.execute('Chat.mockOpenApiSetResponse', [
     {
       toolCall: {
         arguments: {
@@ -27,7 +27,7 @@ export const test: Test = async ({ Chat, ChatDebug, expect, FileSystem, Locator,
     {
       text: `Couldn't find folder.`,
     },
-  ] as any)
+  ])
 
   await Chat.handleInput(`List the files`)
   await Chat.handleSubmit()
@@ -38,7 +38,6 @@ export const test: Test = async ({ Chat, ChatDebug, expect, FileSystem, Locator,
   await Chat.openDebugView()
   await ChatDebug.selectEventRow(2)
   await ChatDebug.openTabPayload()
-  // @ts-ignore
   await ChatDebug.shouldHavePayload({
     input: [
       {
@@ -56,7 +55,7 @@ export const test: Test = async ({ Chat, ChatDebug, expect, FileSystem, Locator,
         role: 'user',
       },
       {
-        arguments: '{"uri":"memfs:///workspace/non-existent"}',
+        arguments: `{"uri":"${tmpDir}/non-existent"}`,
         call_id: 'call_0bbf3cfc0cbf3e8f0dbf4022',
         name: 'list_files',
         type: 'function_call',

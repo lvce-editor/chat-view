@@ -98,7 +98,7 @@ test('getBasicChatTools should restrict plan mode to read-only workspace tools',
     ],
   })
 
-  const tools = await getBasicChatTools('plan', true)
+  const tools = await getBasicChatTools({ agentMode: 'plan', questionToolEnabled: true })
 
   const names = tools.map((tool) => tool.function.name)
 
@@ -136,8 +136,11 @@ test('getBasicChatTools should filter disabled tools from tool enablement prefer
     ],
   })
 
-  const tools = await getBasicChatTools('agent', false, {
-    read_file: false,
+  const tools = await getBasicChatTools({
+    agentMode: 'agent',
+    toolEnablement: {
+      read_file: false,
+    },
   })
 
   const names = tools.map((tool) => tool.function.name)

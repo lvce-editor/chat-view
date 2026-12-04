@@ -144,7 +144,7 @@ export const getChatModeDetailVirtualDom = ({
 }: GetChatModeDetailVirtualDomOptions): readonly VirtualDomNode[] => {
   const selectedSession = sessions.find((session) => session.id === selectedSessionId)
   const selectedMessages: readonly ChatMessage[] = messages || selectedSession?.messages || []
-  const isSelectedSessionInProgress = selectedSession ? getChatSessionStatus(selectedSession, selectedMessages) === 'in-progress' : false
+  const isSelectedSessionInProgress = Boolean(selectedSession && getChatSessionStatus(selectedSession, selectedMessages) === 'in-progress')
   const selectedSessionTitle = selectedSession?.title || Strings.chatTitle()
   const showCreatePullRequestButton = canCreatePullRequest(selectedSession, selectedMessages)
   const showImplementPlanButton =

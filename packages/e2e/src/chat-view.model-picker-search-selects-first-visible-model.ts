@@ -5,9 +5,9 @@ export const name = 'chat-view.model-picker-search-selects-first-visible-model'
 const firstCodexModelId = 'openapi/codex-5.3'
 const modelPickerSearchInputName = 'model-picker-search'
 
-export const test: Test = async ({ Chat, Command, expect, FileSystem, Locator, Workspace }) => {
+export const test: Test = async ({ Chat, Command, expect, FileSystem, Locator }) => {
   const tmpDir = await FileSystem.getTmpDir()
-  await Workspace.setPath(tmpDir)
+  await Command.execute('Workspace.setUri', tmpDir)
   await Chat.show()
   await Chat.reset()
   await Chat.handleModelChange('openapi/gpt-4.1-mini')

@@ -1,4 +1,5 @@
 import { ChatStorageWorker, RendererWorker } from '@lvce-editor/rpc-registry'
+import type { ChatMessage } from '../ChatMessage/ChatMessage.ts'
 import type { PrototypeStateBase } from '../PrototypeState/PrototypeState.ts'
 import { isObject } from '../IsObject/IsObject.ts'
 import { getState, setState } from '../ModelState/ModelState.ts'
@@ -10,7 +11,7 @@ const handleStorageUpdateListMode = async (state: PrototypeStateBase): Promise<P
   return state
 }
 
-const getMessageFromEvent = (event: unknown): unknown => {
+const getMessageFromEvent = (event: unknown): ChatMessage | undefined => {
   if (!isObject(event) || typeof event.type !== 'string') {
     return undefined
   }
@@ -37,7 +38,7 @@ const getMessageFromEvent = (event: unknown): unknown => {
   return undefined
 }
 
-const toMessages = (events: readonly any[]): readonly any[] => {
+const toMessages = (events: readonly unknown[]): readonly ChatMessage[] => {
   const messages = []
   for (const event of events) {
     const message = getMessageFromEvent(event)
@@ -48,7 +49,7 @@ const toMessages = (events: readonly any[]): readonly any[] => {
   return messages
 }
 
-const getNewSessions = (state: PrototypeStateBase): readonly any[] => {
+const getNewSessions = (state: PrototypeStateBase): PrototypeStateBase['sessions'] => {
   const newSessions = state.sessions.map((session) => {
     if (session.id === state.selectedSessionId) {
       return {
@@ -63,6 +64,7 @@ const getNewSessions = (state: PrototypeStateBase): readonly any[] => {
       {
         id: state.selectedSessionId,
         messages: [],
+        title: '',
       },
     ]
   }

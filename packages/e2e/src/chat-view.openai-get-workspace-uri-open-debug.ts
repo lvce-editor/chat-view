@@ -2,21 +2,21 @@ import type { Test } from '@lvce-editor/test-with-playwright'
 
 export const name = 'chat-view.openai-get-workspace-uri-open-debug'
 
+// Requires the full editor chat integration and its worker commands.
 export const skip = 1
 
-export const test: Test = async ({ Chat, ChatDebug, FileSystem, SideBar, Workspace }) => {
+export const test: Test = async ({ Chat, ChatDebug, Command, FileSystem, SideBar }) => {
   await SideBar.hide()
   const tmpDir = await FileSystem.getTmpDir()
   await FileSystem.writeFile(`${tmpDir}/file.txt`, 'abcdef')
-  await Workspace.setPath(tmpDir)
+  await Command.execute('Workspace.setUri', tmpDir)
   await Chat.show()
   await Chat.reset()
   await Chat.setStreamingEnabled(false)
   await Chat.useMockApi()
   await Chat.handleModelChange('openapi/gpt-4.1-mini')
   await Chat.mockOpenApiRequestReset()
-  // @ts-ignore
-  await Chat.mockOpenApiSetResponse([
+  await Command.execute('Chat.mockOpenApiSetResponse', [
     {
       toolCall: {
         arguments: {},
@@ -26,7 +26,7 @@ export const test: Test = async ({ Chat, ChatDebug, FileSystem, SideBar, Workspa
     {
       text: `got workspace uri.`,
     },
-  ] as any)
+  ])
 
   await Chat.handleInput(`get the workspace uri`)
   await Chat.handleSubmit()
@@ -34,7 +34,6 @@ export const test: Test = async ({ Chat, ChatDebug, FileSystem, SideBar, Workspa
   await Chat.openDebugView()
   await ChatDebug.selectEventRow(2)
   await ChatDebug.openTabPayload()
-  // @ts-ignore
   await ChatDebug.shouldHavePayload({
     input: [
       {
@@ -60,7 +59,7 @@ export const test: Test = async ({ Chat, ChatDebug, FileSystem, SideBar, Workspa
       {
         call_id: 'call_d0f14568d1f146fbd2f1488e',
         output: JSON.stringify({
-          workspaceUri: 'memfs:///workspace',
+          workspaceUri: tmpDir,
         }),
         type: 'function_call_output',
       },

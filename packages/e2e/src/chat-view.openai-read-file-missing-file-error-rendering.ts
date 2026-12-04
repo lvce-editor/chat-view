@@ -2,6 +2,7 @@ import type { Test } from '@lvce-editor/test-with-playwright'
 
 export const name = 'chat-view.openai-read-file-missing-file-error-rendering'
 
+// Requires the full editor chat integration and its worker commands.
 export const skip = 1
 
 export const test: Test = async ({ Command, expect, Locator }) => {

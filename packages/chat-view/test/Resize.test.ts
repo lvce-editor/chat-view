@@ -8,18 +8,12 @@ const getPrimaryControlWidths = (state: ChatState): readonly number[] => {
   return [state.agentModePickerLabelWidth + chevronWidth, state.modelPickerLabelWidth + chevronWidth, state.runModePickerLabelWidth + chevronWidth]
 }
 
-const getComposerWidthForPrimaryControls = (state: ChatState, visibleControlCount: number, includeOverflowButton: boolean): number => {
+const getComposerWidthForPrimaryControls = (state: ChatState, visibleControlCount: number): number => {
   const widths = getPrimaryControlWidths(state).slice(0, visibleControlCount)
   const controlsWidth = widths.reduce((total, width, index) => {
     return total + width + (index === 0 ? 0 : state.primaryControlsGap)
   }, 0)
-  let overflowWidth = 0
-  if (includeOverflowButton) {
-    overflowWidth = state.primaryControlsOverflowButtonLabelWidth
-    if (visibleControlCount > 0) {
-      overflowWidth += state.primaryControlsGap
-    }
-  }
+  const overflowWidth = state.primaryControlsOverflowButtonLabelWidth + (visibleControlCount > 0 ? state.primaryControlsGap : 0)
   return (
     state.chatSendAreaPaddingLeft +
     state.chatSendAreaPaddingRight +
@@ -178,7 +172,7 @@ test('resize should update responsive picker visibility when enabled', async () 
     responsivePickerVisibilityEnabled: true,
     width: 800,
   }
-  const result = await Resize.resize(state, { width: getComposerWidthForPrimaryControls(state, 0, true) })
+  const result = await Resize.resize(state, { width: getComposerWidthForPrimaryControls(state, 0) })
   expect(result.hasSpaceForAgentModePicker).toBe(false)
   expect(result.hasSpaceForRunModePicker).toBe(false)
   expect(result.primaryControlsOverflowButtonVisible).toBe(true)
@@ -192,7 +186,7 @@ test('resize should close the run mode picker first when it moves into overflow'
     runModePickerOpen: true,
     width: 800,
   }
-  const result = await Resize.resize(state, { width: getComposerWidthForPrimaryControls(state, 2, true) })
+  const result = await Resize.resize(state, { width: getComposerWidthForPrimaryControls(state, 2) })
   expect(result.agentModePickerOpen).toBe(true)
   expect(result.runModePickerOpen).toBe(false)
   expect(result.hasSpaceForAgentModePicker).toBe(true)

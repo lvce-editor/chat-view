@@ -2,16 +2,16 @@ import type { Test } from '@lvce-editor/test-with-playwright'
 
 export const name = 'chat-view.git-branch-picker-visible'
 
-const repoRoot = decodeURIComponent(new URL('../../..', import.meta.url).pathname)
+const repoUri = new URL('../../..', import.meta.url).href
 
-export const test: Test = async ({ Chat, Command, expect, Locator, Workspace }) => {
-  await Workspace.setPath(repoRoot)
+export const test: Test = async ({ Chat, Command, expect, Locator }) => {
+  await Command.execute('Workspace.setUri', repoUri)
   await Chat.show()
   await Chat.reset()
 
   await Command.execute('Chat.openMockSession', 'session-1', [], {
     branchName: 'main',
-    workspaceUri: `file://${repoRoot}`,
+    workspaceUri: repoUri,
   })
   await Command.execute('Chat.handleClick', 'toggle-chat-focus')
 

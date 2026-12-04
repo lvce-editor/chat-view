@@ -28,5 +28,6 @@ export const test: Test = async ({ Chat, Command, DragAndDrop, expect, Locator }
 
   await expect(attachments).toBeVisible()
   await expect(attachment).toHaveCount(1)
-  await expect(attachment.first()).toHaveText('xText file · large-notes.txt')
+  const firstAttachment = attachment.nth(0)
+  await expect(firstAttachment).toHaveText('xText file · large-notes.txt')
 }

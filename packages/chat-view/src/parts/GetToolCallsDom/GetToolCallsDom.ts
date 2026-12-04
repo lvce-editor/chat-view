@@ -1,6 +1,7 @@
 import { VirtualDomElements } from '@lvce-editor/constants'
 import { text, type VirtualDomNode } from '@lvce-editor/virtual-dom-worker'
 import type { ChatMessage } from '../ChatMessage/ChatMessage.ts'
+import * as ChatStrings from '../ChatStrings/ChatStrings.ts'
 import * as ClassNames from '../ClassNames/ClassNames.ts'
 import { getToolCallDom } from '../GetToolCallDom/GetToolCallDom.ts'
 
@@ -51,7 +52,7 @@ export const getToolCallsDom = (message: ChatMessage): readonly VirtualDomNode[]
   return [
     chatToolCallsNode,
     chatToolCallsLabelNode,
-    text('tools'),
+    text(ChatStrings.toolCallsLabel()),
     {
       childCount: message.toolCalls.length,
       className: ClassNames.ChatOrderedList,

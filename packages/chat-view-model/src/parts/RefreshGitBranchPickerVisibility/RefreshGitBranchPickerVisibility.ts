@@ -101,17 +101,20 @@ const parseEntries = (value: unknown): readonly FileSystemEntry[] => {
   if (!Array.isArray(value)) {
     return []
   }
-  return value.flatMap((entry) => {
+  const entries: FileSystemEntry[] = []
+  for (const entry of value) {
     if (Array.isArray(entry) && typeof entry[0] === 'string' && typeof entry[1] === 'number') {
-      return [{ name: entry[0], type: entry[1] }]
+      entries.push({ name: entry[0], type: entry[1] })
+      continue
     }
     const name = getObjectProperty(entry, 'name')
     const type = getObjectProperty(entry, 'type')
-    if (typeof name === 'string' && typeof type === 'number') {
-      return [{ name, type }]
+    if (typeof name !== 'string' || typeof type !== 'number') {
+      continue
     }
-    return []
-  })
+    entries.push({ name, type })
+  }
+  return entries
 }
 
 const readDir = async (workspaceUri: string, uri: string): Promise<readonly FileSystemEntry[]> => {

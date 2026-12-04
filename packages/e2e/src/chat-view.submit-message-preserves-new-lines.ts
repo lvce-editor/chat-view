@@ -14,5 +14,6 @@ export const test: Test = async ({ Chat, expect, Locator }) => {
 
   const messages = Locator('.ChatMessages .Message')
   await expect(messages).toHaveCount(2)
-  await expect(messages.first()).toHaveText(multilineInput)
+  const firstMessage = messages.nth(0)
+  await expect(firstMessage).toHaveText(multilineInput)
 }

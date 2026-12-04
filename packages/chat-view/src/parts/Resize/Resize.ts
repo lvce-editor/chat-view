@@ -28,15 +28,14 @@ export const resize = async (
       ? nextState
       : {
           ...nextState,
-          agentModePickerOpen: nextState.hiddenPrimaryControls.includes('agent-mode-picker-toggle') ? false : nextState.agentModePickerOpen,
-          modelPickerOpen: nextState.hiddenPrimaryControls.includes('model-picker-toggle') ? false : nextState.modelPickerOpen,
-          reasoningEffortPickerOpen: nextState.hiddenPrimaryControls.includes('reasoning-effort-picker-toggle')
-            ? false
-            : nextState.reasoningEffortPickerOpen,
-          runModePickerOpen: nextState.hiddenPrimaryControls.includes('run-mode-picker-toggle') ? false : nextState.runModePickerOpen,
+          agentModePickerOpen: !nextState.hiddenPrimaryControls.includes('agent-mode-picker-toggle') && nextState.agentModePickerOpen,
+          modelPickerOpen: !nextState.hiddenPrimaryControls.includes('model-picker-toggle') && nextState.modelPickerOpen,
+          reasoningEffortPickerOpen:
+            !nextState.hiddenPrimaryControls.includes('reasoning-effort-picker-toggle') && nextState.reasoningEffortPickerOpen,
+          runModePickerOpen: !nextState.hiddenPrimaryControls.includes('run-mode-picker-toggle') && nextState.runModePickerOpen,
         }
   const { composerAttachments, composerValue, width: nextWidth } = closedNextState
-  if (dimensions.width !== undefined && dimensions.width !== width && composerValue) {
+  if (composerValue && dimensions.width !== undefined && dimensions.width !== width) {
     return {
       ...closedNextState,
       composerAttachmentsHeight: getComposerAttachmentsHeight(composerAttachments, nextWidth),

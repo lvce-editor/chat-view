@@ -23,13 +23,14 @@ export const test: Test = async ({ Chat, Command, DragAndDrop, expect, Locator }
   await Chat.handleInput('Please review this text file')
   await Chat.handleSubmit()
 
-  const userMessage = Locator('.ChatMessages .MessageUser').first()
+  const userMessage = Locator('.ChatMessages .MessageUser').nth(0)
   const attachments = userMessage.locator('.ChatAttachments')
   const attachment = userMessage.locator('.ChatAttachment')
   const preview = userMessage.locator('.ChatAttachmentPreview')
 
   await expect(attachments).toBeVisible()
   await expect(attachment).toHaveCount(1)
-  await expect(attachment.first()).toHaveText('Text file · notes.txt')
+  const firstAttachment = attachment.nth(0)
+  await expect(firstAttachment).toHaveText('Text file · notes.txt')
   await expect(preview).toHaveCount(0)
 }

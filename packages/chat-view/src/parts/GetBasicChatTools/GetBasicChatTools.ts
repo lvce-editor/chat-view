@@ -54,11 +54,15 @@ const withAgentMode = (tools: readonly ChatTool[], agentMode: AgentMode): readon
   return tools.filter((tool) => readOnlyToolNames.has(tool.function.name))
 }
 
-export const getBasicChatTools = async (
-  agentMode: AgentMode | boolean = defaultAgentMode,
-  questionToolEnabled = false,
-  toolEnablement?: ToolEnablement,
-): Promise<readonly ChatTool[]> => {
+interface ChatToolOptions {
+  readonly agentMode?: AgentMode | boolean
+  readonly questionToolEnabled?: boolean
+  readonly toolEnablement?: ToolEnablement | undefined
+}
+
+export const getBasicChatTools = async ({ agentMode = defaultAgentMode, questionToolEnabled = false, toolEnablement }: ChatToolOptions = {}): Promise<
+  readonly ChatTool[]
+> => {
   const effectiveAgentMode = typeof agentMode === 'boolean' ? defaultAgentMode : agentMode
   const effectiveQuestionToolEnabled = typeof agentMode === 'boolean' ? agentMode : questionToolEnabled
   try {

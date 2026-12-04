@@ -4,6 +4,7 @@ export const name = 'chat-view.openai-image-unsupported-proactive'
 
 const svgContent = '<svg xmlns="http://www.w3.org/2000/svg" width="1" height="1"></svg>'
 
+// Requires the full editor chat integration and its worker commands.
 export const skip = 1
 
 export const test: Test = async ({ Chat, Command, DragAndDrop, expect, Locator }) => {

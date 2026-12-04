@@ -13,7 +13,7 @@ import * as GetEmptyMessagesDom from '../GetEmptyMessagesDom/GetEmptyMessagesDom
 export const getMessagesDom = (
   messages: readonly ChatMessage[],
   parsedMessages: readonly ParsedMessage[],
-  openRouterApiKeyInput: string,
+  _openRouterApiKeyInput: string,
   openApiApiKeyInput = '',
   openApiApiKeyState: 'idle' | 'saving' = 'idle',
   openApiApiKeysSettingsUrl = 'https://platform.openai.com/api-keys',
@@ -53,18 +53,15 @@ export const getMessagesDom = (
       type: VirtualDomElements.Div,
     },
     ...displayMessages.flatMap((item) =>
-      GetChatMessageDom.getChatMessageDom(
-        item.message,
-        item.parsedContent,
-        openRouterApiKeyInput,
+      GetChatMessageDom.getChatMessageDom(item.message, item.parsedContent, {
         openApiApiKeyInput,
-        openApiApiKeyState,
-        openApiApiKeysSettingsUrl,
         openApiApiKeyInputPattern,
+        openApiApiKeysSettingsUrl,
+        openApiApiKeyState,
         openRouterApiKeyState,
+        standaloneImageAttachment: item.standaloneImageAttachment,
         useChatMathWorker,
-        item.standaloneImageAttachment,
-      ),
+      }),
     ),
   ]
 }

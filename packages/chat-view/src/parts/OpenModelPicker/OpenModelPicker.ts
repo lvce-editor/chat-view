@@ -11,7 +11,7 @@ export const openModelPicker = (state: ChatState): ChatState => {
     ...state,
     agentModePickerOpen: false,
     focus: modelPickerOpen ? 'model-picker-input' : state.focus,
-    focused: modelPickerOpen ? true : state.focused,
+    focused: modelPickerOpen || state.focused,
     modelPickerHeight: getModelPickerHeight(state.modelPickerHeaderHeight, visibleModels.length),
     modelPickerListScrollTop: 0,
     modelPickerOpen,

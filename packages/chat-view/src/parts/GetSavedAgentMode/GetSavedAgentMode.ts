@@ -7,10 +7,7 @@ export const getSavedAgentMode = (savedState: unknown): AgentMode | undefined =>
     return undefined
   }
   const { agentMode } = savedState as Partial<SavedState>
-  if (typeof agentMode !== 'string') {
-    return undefined
-  }
-  if (!isAgentMode(agentMode)) {
+  if (typeof agentMode !== 'string' || !isAgentMode(agentMode)) {
     return undefined
   }
   return agentMode

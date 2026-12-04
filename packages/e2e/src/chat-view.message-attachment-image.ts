@@ -27,7 +27,7 @@ export const test: Test = async ({ Chat, Command, DragAndDrop, expect, Locator }
   await Chat.handleSubmit()
 
   const userMessages = Locator('.ChatMessages .MessageUser')
-  const textMessage = userMessages.first()
+  const textMessage = userMessages.nth(0)
   const imageMessage = userMessages.nth(1)
   const imageContent = imageMessage.locator('.ChatMessageContent.ChatImageMessageContent')
   const image = imageMessage.locator('.ChatMessageImage')

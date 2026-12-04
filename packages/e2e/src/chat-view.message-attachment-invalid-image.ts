@@ -23,13 +23,14 @@ export const test: Test = async ({ Chat, Command, DragAndDrop, expect, Locator }
   await Chat.handleInput('Please review this image')
   await Chat.handleSubmit()
 
-  const userMessage = Locator('.ChatMessages .MessageUser').first()
+  const userMessage = Locator('.ChatMessages .MessageUser').nth(0)
   const attachments = userMessage.locator('.ChatAttachments')
   const attachment = userMessage.locator('.ChatAttachment')
   const preview = userMessage.locator('.ChatAttachmentPreview')
 
   await expect(attachments).toBeVisible()
   await expect(attachment).toHaveCount(1)
-  await expect(attachment.first()).toHaveText('Invalid image · broken.png')
+  const firstAttachment = attachment.nth(0)
+  await expect(firstAttachment).toHaveText('Invalid image · broken.png')
   await expect(preview).toHaveCount(0)
 }

@@ -42,6 +42,8 @@ const getFileNameClickableProps = (clickableUri: string): Record<string, unknown
   }
 }
 
+const toolLabel = 'write_file '
+
 export const getToolCallWriteFileVirtualDom = (toolCall: ChatToolCall): readonly VirtualDomNode[] => {
   const target = getReadFileTarget(toolCall.arguments)
   if (!target) {
@@ -63,7 +65,7 @@ export const getToolCallWriteFileVirtualDom = (toolCall: ChatToolCall): readonly
     },
     fileIconNode,
     toolCallNameNode,
-    text('write_file '),
+    text(toolLabel),
     ...getToolCallFileNameDom(fileName, { clickableProps: fileNameClickableProps }),
     ...diffStatsDom,
     ...statusDom,

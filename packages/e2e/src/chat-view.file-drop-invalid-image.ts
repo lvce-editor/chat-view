@@ -19,5 +19,6 @@ export const test: Test = async ({ Chat, Command, DragAndDrop, expect, Locator }
 
   await expect(attachments).toBeVisible()
   await expect(attachment).toHaveCount(1)
-  await expect(attachment.first()).toHaveText('xInvalid image · broken.png')
+  const firstAttachment = attachment.nth(0)
+  await expect(firstAttachment).toHaveText('xInvalid image · broken.png')
 }

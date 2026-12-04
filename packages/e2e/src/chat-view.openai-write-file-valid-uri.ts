@@ -1,6 +1,6 @@
 import type { Test } from '@lvce-editor/test-with-playwright'
 
-export const name = 'chat-view.openai-create-directory-valid-uri'
+export const name = 'chat-view.openai-write-file-valid-uri'
 
 const assert = (condition: unknown, message: string): void => {
   if (!condition) {
@@ -8,20 +8,19 @@ const assert = (condition: unknown, message: string): void => {
   }
 }
 
-export const test: Test = async ({ Chat, expect, FileSystem, Locator, Workspace }) => {
+export const test: Test = async ({ Chat, Command, expect, FileSystem, Locator }) => {
   const tmpDir = await FileSystem.getTmpDir()
   const fileName = 'generated-file'
   const folderUri = `${tmpDir}/${fileName}`
 
-  await Workspace.setPath(tmpDir)
+  await Command.execute('Workspace.setUri', tmpDir)
   await Chat.show()
   await Chat.reset()
   await Chat.setStreamingEnabled(false)
   await Chat.useMockApi()
   await Chat.handleModelChange('openapi/gpt-4.1-mini')
   await Chat.mockOpenApiRequestReset()
-  // @ts-ignore
-  await Chat.mockOpenApiSetResponse([
+  await Command.execute('Chat.mockOpenApiSetResponse', [
     {
       toolCall: {
         arguments: {
@@ -34,7 +33,7 @@ export const test: Test = async ({ Chat, expect, FileSystem, Locator, Workspace 
     {
       text: `Created ${fileName}.`,
     },
-  ] as any)
+  ])
 
   await Chat.handleInput(`Create the ${fileName} directory in the workspace`)
   await Chat.handleSubmit()

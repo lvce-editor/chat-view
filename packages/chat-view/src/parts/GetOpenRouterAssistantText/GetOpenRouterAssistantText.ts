@@ -193,7 +193,7 @@ export const getOpenRouterAssistantText = async (
   sessionId?: string,
 ): Promise<GetOpenRouterAssistantTextResult> => {
   const effectiveAgentMode = typeof agentMode === 'boolean' ? defaultAgentMode : agentMode
-  const completionMessages: any[] = [
+  const completionMessages: object[] = [
     ...(systemPrompt
       ? [
           {
@@ -207,7 +207,7 @@ export const getOpenRouterAssistantText = async (
       role: message.role,
     })),
   ]
-  const tools = await getBasicChatTools(effectiveAgentMode, questionToolEnabled, toolEnablement)
+  const tools = await getBasicChatTools({ agentMode: effectiveAgentMode, questionToolEnabled, toolEnablement })
   const maxToolIterations = 4
   for (let i = 0; i <= maxToolIterations; i++) {
     let parsed: unknown

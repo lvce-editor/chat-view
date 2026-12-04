@@ -1,9 +1,9 @@
-/* cspell:ignore sonarjs */
-
 import { type VirtualDomNode, mergeClassNames, VirtualDomElements } from '@lvce-editor/virtual-dom-worker'
+/* cspell:ignore sonarjs */
 import type { ChatMessage } from '../ChatMessage/ChatMessage.ts'
 import type { ComposerAttachment, ComposerAttachmentDisplayType } from '../ComposerAttachment/ComposerAttachment.ts'
 import type { MessageIntermediateNode } from '../ParseMessageContentTypes/ParseMessageContentTypes.ts'
+import * as ChatStrings from '../ChatStrings/ChatStrings.ts'
 import {
   openApiApiKeyRequiredMessage,
   openRouterApiKeyRequiredMessage,
@@ -63,7 +63,7 @@ const getChatAttachmentPreviewDom = (attachment: NonNullable<ChatMessage['attach
   }
   return [
     {
-      alt: `Attachment preview for ${attachment.name}`,
+      alt: ChatStrings.attachmentPreviewFor(attachment.name),
       childCount: 0,
       className: ClassNames.ChatAttachmentPreview,
       src: attachment.previewSrc,
@@ -116,17 +116,28 @@ const getStandaloneImageAttachmentDom = (attachment: ComposerAttachment): readon
   ]
 }
 
+interface ChatMessageDomOptions {
+  readonly openApiApiKeyInput?: string
+  readonly openApiApiKeyInputPattern?: string
+  readonly openApiApiKeysSettingsUrl?: string
+  readonly openApiApiKeyState?: 'idle' | 'saving'
+  readonly openRouterApiKeyState?: 'idle' | 'saving'
+  readonly standaloneImageAttachment?: ComposerAttachment | undefined
+  readonly useChatMathWorker?: boolean
+}
+
 export const getChatMessageDom = (
   message: ChatMessage,
   parsedMessageContent: readonly MessageIntermediateNode[],
-  _openRouterApiKeyInput: string,
-  openApiApiKeyInput = '',
-  openApiApiKeyState: 'idle' | 'saving' = 'idle',
-  openApiApiKeysSettingsUrl = 'https://platform.openai.com/api-keys',
-  openApiApiKeyInputPattern = '^sk-.+',
-  openRouterApiKeyState: 'idle' | 'saving' = 'idle',
-  useChatMathWorker = false,
-  standaloneImageAttachment?: ComposerAttachment,
+  {
+    openApiApiKeyInput = '',
+    openApiApiKeyInputPattern = '^sk-.+',
+    openApiApiKeysSettingsUrl = 'https://platform.openai.com/api-keys',
+    openApiApiKeyState = 'idle',
+    openRouterApiKeyState = 'idle',
+    standaloneImageAttachment,
+    useChatMathWorker = false,
+  }: ChatMessageDomOptions = {},
 ): readonly VirtualDomNode[] => {
   const roleClassName = message.role === 'user' ? ClassNames.MessageUser : ClassNames.MessageAssistant
   const isOpenApiApiKeyMissingMessage = message.role === 'assistant' && message.text === openApiApiKeyRequiredMessage

@@ -22,6 +22,8 @@ const chatToolCallQuestionOptionNode: VirtualDomNode = {
   type: VirtualDomElements.Span,
 }
 
+const toolLabel = 'ask_question'
+
 export const getToolCallAskQuestionVirtualDom = (toolCall: ChatToolCall): readonly VirtualDomNode[] => {
   const parsed = parseAskQuestionArguments(toolCall.arguments)
   const statusLabel = getToolCallStatusLabel(toolCall)
@@ -36,7 +38,7 @@ export const getToolCallAskQuestionVirtualDom = (toolCall: ChatToolCall): readon
     },
     chatToolCallQuestionTextNode,
     toolCallNameNode,
-    text(`ask_question`),
+    text(toolLabel),
     text(`: ${questionLabel}${statusLabel}`),
     {
       childCount: answers.length,

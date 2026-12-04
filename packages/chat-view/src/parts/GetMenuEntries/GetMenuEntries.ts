@@ -20,7 +20,7 @@ import {
 export const getMenuEntries = (menuId: number, props: ContextMenuProps): readonly MenuEntry[] => {
   switch (props.menuId) {
     case MenuChatAttachment:
-      return getMenuEntriesChatAttachment(props.attachmentId, props.previewSrc)
+      return getMenuEntriesChatAttachment(props.attachmentId!, props.previewSrc!)
     case MenuChatHeader:
       return getMenuEntriesChatHeader()
     case MenuChatInput:

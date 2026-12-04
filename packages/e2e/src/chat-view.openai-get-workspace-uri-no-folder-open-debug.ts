@@ -1,20 +1,19 @@
 import type { Test } from '@lvce-editor/test-with-playwright'
 
-export const name = 'chat-view.openai-get-workspace-uri-open-debug'
+export const name = 'chat-view.openai-get-workspace-uri-no-folder-open-debug'
 
 // export const skip = 1
 
-export const test: Test = async ({ Chat, ChatDebug, SideBar, Workspace }) => {
+export const test: Test = async ({ Chat, ChatDebug, Command, SideBar }) => {
   await SideBar.hide()
-  await Workspace.setPath('')
+  await Command.execute('Workspace.close')
   await Chat.show()
   await Chat.reset()
   await Chat.setStreamingEnabled(false)
   await Chat.useMockApi()
   await Chat.handleModelChange('openapi/gpt-4.1-mini')
   await Chat.mockOpenApiRequestReset()
-  // @ts-ignore
-  await Chat.mockOpenApiSetResponse([
+  await Command.execute('Chat.mockOpenApiSetResponse', [
     {
       toolCall: {
         arguments: {},
@@ -24,7 +23,7 @@ export const test: Test = async ({ Chat, ChatDebug, SideBar, Workspace }) => {
     {
       text: `No workspace is open.`,
     },
-  ] as any)
+  ])
 
   await Chat.handleInput(`No workspace is open.`)
   await Chat.handleSubmit()
@@ -32,7 +31,6 @@ export const test: Test = async ({ Chat, ChatDebug, SideBar, Workspace }) => {
   await Chat.openDebugView()
   await ChatDebug.selectEventRow(2)
   await ChatDebug.openTabPayload()
-  // @ts-ignore
   await ChatDebug.shouldHavePayload({
     input: [
       {

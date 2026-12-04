@@ -1,22 +1,22 @@
 import type { Test } from '@lvce-editor/test-with-playwright'
 
-export const name = 'chat-view.openai-search-invalid-options-open-debug'
+export const name = 'chat-view.openai-read-file-not-found-open-debug'
 
+// Requires the full editor chat integration and its worker commands.
 export const skip = 1
 
-export const test: Test = async ({ Chat, ChatDebug, expect, FileSystem, Locator, SideBar, Workspace }) => {
+export const test: Test = async ({ Chat, ChatDebug, Command, expect, FileSystem, Locator, SideBar }) => {
   await SideBar.hide()
   const tmpDir = await FileSystem.getTmpDir()
   await FileSystem.writeFile(`${tmpDir}/file.txt`, 'abcdef')
-  await Workspace.setPath(tmpDir)
+  await Command.execute('Workspace.setUri', tmpDir)
   await Chat.show()
   await Chat.reset()
   await Chat.setStreamingEnabled(false)
   await Chat.useMockApi()
   await Chat.handleModelChange('openapi/gpt-4.1-mini')
   await Chat.mockOpenApiRequestReset()
-  // @ts-ignore
-  await Chat.mockOpenApiSetResponse([
+  await Command.execute('Chat.mockOpenApiSetResponse', [
     {
       toolCall: {
         arguments: {
@@ -28,7 +28,7 @@ export const test: Test = async ({ Chat, ChatDebug, expect, FileSystem, Locator,
     {
       text: `some kind of read file error.`,
     },
-  ] as any)
+  ])
 
   await Chat.handleInput(`read the file`)
   await Chat.handleSubmit()
@@ -38,7 +38,6 @@ export const test: Test = async ({ Chat, ChatDebug, expect, FileSystem, Locator,
   const status = row1.locator('.TableCell').nth(2)
   await expect(status).toHaveText('404')
   await ChatDebug.openTabPayload()
-  // @ts-ignore
   await ChatDebug.shouldHavePayload({
     input: [
       {
@@ -56,7 +55,7 @@ export const test: Test = async ({ Chat, ChatDebug, expect, FileSystem, Locator,
         role: 'user',
       },
       {
-        arguments: '{"uri":"memfs:///workspace/not-found.txt"}',
+        arguments: `{"uri":"${tmpDir}/not-found.txt"}`,
         call_id: 'call_adcc93dcaecc956fafcc9702',
         name: 'read_file',
         type: 'function_call',

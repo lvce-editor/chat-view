@@ -8,6 +8,7 @@ const assertEqual = <T>(actual: T, expected: T, context: string): void => {
   }
 }
 
+// Requires the full editor chat integration and its worker commands.
 export const skip = 1
 
 export const test: Test = async ({ Chat, Command, expect, Locator }) => {

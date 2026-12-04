@@ -19,6 +19,8 @@ const toolCallNameNode: VirtualDomNode = {
   type: VirtualDomElements.Span,
 }
 
+const toolLabel = 'rename '
+
 export const getToolCallRenameVirtualDom = (toolCall: ChatToolCall): readonly VirtualDomNode[] => {
   const targets = getRenameTargets(toolCall.arguments)
   if (!targets) {
@@ -45,7 +47,7 @@ export const getToolCallRenameVirtualDom = (toolCall: ChatToolCall): readonly Vi
     },
     fileIconNode,
     toolCallNameNode,
-    text('rename '),
+    text(toolLabel),
     ...getToolCallFileNameDom(fromFileName, { clickableProps: fromClickableProps, title: targets.from.title }),
     text(' -> '),
     ...getToolCallFileNameDom(toFileName, { clickableProps: toClickableProps, title: targets.to.title }),

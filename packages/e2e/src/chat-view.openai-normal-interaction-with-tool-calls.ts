@@ -2,15 +2,16 @@ import type { Test } from '@lvce-editor/test-with-playwright'
 
 export const name = 'chat-view.openai-normal-interaction-with-tool-calls'
 
+// Requires the full editor chat integration and its worker commands.
 export const skip = 1
 
-export const test: Test = async ({ Chat, expect, FileSystem, Locator, Workspace }) => {
+export const test: Test = async ({ Chat, Command, expect, FileSystem, Locator }) => {
   const tmpDir = await FileSystem.getTmpDir()
   const workspaceUri = `file://${tmpDir}`
   await FileSystem.writeFile(`${tmpDir}/README.md`, '# Chat View Worker\n\nA web worker for chat view rendering.')
   await FileSystem.writeFile(`${tmpDir}/package.json`, '{"name":"tmp-project"}')
 
-  await Workspace.setPath(tmpDir)
+  await Command.execute('Workspace.setUri', tmpDir)
   await Chat.show()
   await Chat.reset()
   await Chat.setStreamingEnabled(true)

@@ -4,39 +4,17 @@ import type { ChatState } from '../src/parts/ChatState/ChatState.ts'
 import { createDefaultState } from '../src/parts/CreateDefaultState/CreateDefaultState.ts'
 import * as RenderFocus from '../src/parts/RenderFocus/RenderFocus.ts'
 
-test('renderFocus should return focusSelector command for composer', () => {
+test.each([
+  { name: 'renderFocus should return focusSelector command for composer', value: 'composer', value2: '[name="composer"]' },
+  { name: 'renderFocus should return focusSelector command for send button', value: 'send-button', value2: '[name="send"]' },
+  { name: 'renderFocus should return focusSelector command for picker list', value: 'picker-list', value2: '.ChatOverlays .ChatModelPickerList' },
+  { name: 'renderFocus should return focusSelector command for input', value: 'input', value2: '[name="composer"]' },
+  { name: 'renderFocus should return focusSelector command for header', value: 'header', value2: '[name="create-session"]' },
+] as const)('$name', ({ value, value2 }) => {
   const oldState: ChatState = createDefaultState()
-  const newState: ChatState = { ...createDefaultState(), focus: 'composer', focused: true }
+  const newState: ChatState = { ...createDefaultState(), focus: value, focused: true }
   const result = RenderFocus.renderFocus(oldState, newState)
-  expect(result).toEqual([ViewletCommand.FocusSelector, '[name="composer"]'])
-})
-
-test('renderFocus should return focusSelector command for send button', () => {
-  const oldState: ChatState = createDefaultState()
-  const newState: ChatState = { ...createDefaultState(), focus: 'send-button', focused: true }
-  const result = RenderFocus.renderFocus(oldState, newState)
-  expect(result).toEqual([ViewletCommand.FocusSelector, '[name="send"]'])
-})
-
-test('renderFocus should return focusSelector command for picker list', () => {
-  const oldState: ChatState = createDefaultState()
-  const newState: ChatState = { ...createDefaultState(), focus: 'picker-list', focused: true }
-  const result = RenderFocus.renderFocus(oldState, newState)
-  expect(result).toEqual([ViewletCommand.FocusSelector, '.ChatOverlays .ChatModelPickerList'])
-})
-
-test('renderFocus should return focusSelector command for input', () => {
-  const oldState: ChatState = createDefaultState()
-  const newState: ChatState = { ...createDefaultState(), focus: 'input', focused: true }
-  const result = RenderFocus.renderFocus(oldState, newState)
-  expect(result).toEqual([ViewletCommand.FocusSelector, '[name="composer"]'])
-})
-
-test('renderFocus should return focusSelector command for header', () => {
-  const oldState: ChatState = createDefaultState()
-  const newState: ChatState = { ...createDefaultState(), focus: 'header', focused: true }
-  const result = RenderFocus.renderFocus(oldState, newState)
-  expect(result).toEqual([ViewletCommand.FocusSelector, '[name="create-session"]'])
+  expect(result).toEqual([ViewletCommand.FocusSelector, value2])
 })
 
 test('renderFocus should return chat-list selector for list focus when no list item is focused', () => {

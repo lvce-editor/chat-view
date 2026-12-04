@@ -7,10 +7,7 @@ export const getSavedComposerSelection = (savedState: unknown, composerValue: st
     return undefined
   }
   const { composerSelectionEnd, composerSelectionStart } = savedState as Partial<SavedState>
-  if (typeof composerSelectionStart !== 'number') {
-    return undefined
-  }
-  if (typeof composerSelectionEnd !== 'number') {
+  if (typeof composerSelectionStart !== 'number' || typeof composerSelectionEnd !== 'number') {
     return undefined
   }
   return getNormalizedComposerSelection(composerValue, composerSelectionStart, composerSelectionEnd)

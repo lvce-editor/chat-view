@@ -21,6 +21,7 @@ export const test: Test = async ({ Chat, Command, DragAndDrop, expect, Locator }
   await Command.execute('Chat.handleDropFiles', 'composer-drop-target', dropId)
 
   await expect(attachment).toHaveCount(1)
-  await expect(attachmentLabel.first()).toHaveText(`Image · ${file.name}`)
+  const firstAttachmentLabel = attachmentLabel.nth(0)
+  await expect(firstAttachmentLabel).toHaveText(`Image · ${file.name}`)
   await expect(preview).toHaveCount(1)
 }

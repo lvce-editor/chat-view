@@ -2,21 +2,21 @@ import type { Test } from '@lvce-editor/test-with-playwright'
 
 export const name = 'chat-view.openai-search-invalid-options-open-debug'
 
+// Requires the full editor chat integration and its worker commands.
 export const skip = 1
 
-export const test: Test = async ({ Chat, ChatDebug, expect, FileSystem, Locator, SideBar, Workspace }) => {
+export const test: Test = async ({ Chat, ChatDebug, Command, expect, FileSystem, Locator, SideBar }) => {
   await SideBar.hide()
   const tmpDir = await FileSystem.getTmpDir()
   await FileSystem.writeFile(`${tmpDir}/file.txt`, 'abcdef')
-  await Workspace.setPath(tmpDir)
+  await Command.execute('Workspace.setUri', tmpDir)
   await Chat.show()
   await Chat.reset()
   await Chat.setStreamingEnabled(false)
   await Chat.useMockApi()
   await Chat.handleModelChange('openapi/gpt-4.1-mini')
   await Chat.mockOpenApiRequestReset()
-  // @ts-ignore
-  await Chat.mockOpenApiSetResponse([
+  await Command.execute('Chat.mockOpenApiSetResponse', [
     {
       toolCall: {
         arguments: {
@@ -29,7 +29,7 @@ export const test: Test = async ({ Chat, ChatDebug, expect, FileSystem, Locator,
     {
       text: `some kind of search error.`,
     },
-  ] as any)
+  ])
 
   await Chat.handleInput(`search for abc in the workspace`)
   await Chat.handleSubmit()
@@ -39,7 +39,6 @@ export const test: Test = async ({ Chat, ChatDebug, expect, FileSystem, Locator,
   const status = row1.locator('.TableCell').nth(2)
   await expect(status).toHaveText('400')
   await ChatDebug.openTabPayload()
-  // @ts-ignore
   await ChatDebug.shouldHavePayload({
     input: [
       {
@@ -57,7 +56,7 @@ export const test: Test = async ({ Chat, ChatDebug, expect, FileSystem, Locator,
         role: 'user',
       },
       {
-        arguments: '{"options":[],"uri":"memfs:///workspace"}',
+        arguments: `{"options":[],"uri":"${tmpDir}"}`,
         call_id: 'call_80fe27a37ffe261082fe2ac9',
         name: 'search_text',
         type: 'function_call',

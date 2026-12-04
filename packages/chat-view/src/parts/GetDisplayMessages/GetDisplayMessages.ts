@@ -77,16 +77,17 @@ export const getDisplayMessages = (
       message: toolCallMessage,
       parsedContent: getEmptyMessageContent(),
     })
-    if (hasMessageText(message)) {
-      const { toolCalls: _toolCalls, ...messageWithoutToolCalls } = message
-      const textMessage: ChatMessage = {
-        ...messageWithoutToolCalls,
-      }
-      displayMessages.push({
-        message: textMessage,
-        parsedContent,
-      })
+    if (!hasMessageText(message)) {
+      continue
     }
+    const { toolCalls: _toolCalls, ...messageWithoutToolCalls } = message
+    const textMessage: ChatMessage = {
+      ...messageWithoutToolCalls,
+    }
+    displayMessages.push({
+      message: textMessage,
+      parsedContent,
+    })
   }
   if (inProgress) {
     const inProgressParsedContent: readonly MessageIntermediateNode[] = [

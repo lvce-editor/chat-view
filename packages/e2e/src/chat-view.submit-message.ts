@@ -15,5 +15,6 @@ export const test: Test = async ({ Chat, expect, Locator }) => {
 
   const messages = Locator('.ChatMessages .Message')
   await expect(messages).toHaveCount(2)
-  await expect(messages.first()).toContainText('hello from e2e')
+  const firstMessage = messages.nth(0)
+  await expect(firstMessage).toContainText('hello from e2e')
 }

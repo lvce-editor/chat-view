@@ -7,7 +7,7 @@ export const openAgentModePicker = (state: ChatState): ChatState => {
     ...state,
     agentModePickerOpen: newAgentModePickerOpen,
     focus: newAgentModePickerOpen ? 'picker-list' : focus,
-    focused: newAgentModePickerOpen ? true : focused,
+    focused: newAgentModePickerOpen || focused,
     modelPickerOpen: false,
     modelPickerSearchValue: '',
     reasoningEffortPickerOpen: false,
