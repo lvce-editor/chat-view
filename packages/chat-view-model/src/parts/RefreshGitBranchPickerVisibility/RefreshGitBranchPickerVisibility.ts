@@ -93,7 +93,7 @@ const decodeFileContent = (content: unknown): string => {
 }
 
 const readTextFile = async (workspaceUri: string, uri: string): Promise<string> => {
-  const result = await RendererWorker.invoke('FileSystem.readFile', toFileSystemTarget(workspaceUri, uri))
+  const result = await RendererWorker.readFile(toFileSystemTarget(workspaceUri, uri))
   return decodeFileContent(result)
 }
 
